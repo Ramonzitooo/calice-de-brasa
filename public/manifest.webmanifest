@@ -1,0 +1,19 @@
+{
+  "name": "Cálice de Brasa — Dark Brazilian Folklore Roguelite",
+  "short_name": "Cálice de Brasa",
+  "description": "Roguelite por turnos de Folclore Brasileiro Sombrio com o Cálice Marajoara.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "./art/calice-marajoara.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

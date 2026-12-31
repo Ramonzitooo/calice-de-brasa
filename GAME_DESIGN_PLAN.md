@@ -1,0 +1,220 @@
+# Dark Brazilian Folklore Edition (v5 — Master Game Architect)
+
+Documento oficial de arquitetura, balanceamento e direção de arte sombria inspirada no **Folclore Brasileiro Sombrio** (chiaroscuro `#0b0e14` + dourado real `#f59e0b`).
+
+---
+
+## 1. Direção de Arte & Game Feel
+- **Identidade Visual (`taste-design`)**:
+  - Paleta base: `#0b0e14` (obsidiana), superfícies `#111622` (ardósia escura) e destaque primário `#f59e0b` (dourado real).
+  - Tipografia tripla: **Cinzel** para títulos, chefes e Ultimate Cut-In; **Outfit** para UI/HUD; **JetBrains Mono** (`tabular-nums`) para dano, HP, ouro, esferas e contadores.
+  - Ilustrações em `public/art/` com estética mítica sombria e iluminação *chiaroscuro*.
+- **Game Feel**:
+  - **Hit-Stop**: `0.035s` em críticos pesados, `0.07s` ao disparar o Supremo (`[Q]` ou Auto-Ult) e `0.09s` ao derrotar chefes.
+  - **Trauma Quadrático**: tremor de câmera proporcional a `trauma²` com decaimento suave.
+  - **Ultimate Cut-In**: faixa cinematográfica com retrato do guardião, título em `Cinzel` e linhas de velocidade douradas.
+  - **Áudio Procedural (Web Audio API)**: madeira/maracá nos pinos com pitch progressivo, tambor ritual grave nos bumpers rubi, assovio místico seguido de impacto ancestral no Supremo e cadência pentatônica na vitória.
+
+---
+
+## 2. Capítulos, Pacing (40 Ondas + Infinito) & Chefes
+
+| Cap. | Região | Bioma (`id`) | Desbloqueio | Inimigos | Ouro | Chefe Final (Onda 10) |
+|---|---|---|---|---|---|---|
+| **1** | Orla da Mata Virgem | `meadow` | Inicial | `1.0×` | `1.0×` | **Pai-do-Mato (Caipora Ancestral)** |
+| **2** | Sertão das Pedras Lavradas | `ruins` | Onda 5 | `1.55×` | `1.5×` | **Jurupari das Runas** |
+| **3** | Mina do Ouro Maldito | `citadel` | Onda 10 | `2.25×` | `2.2×` | **Corpo-Seco da Lavra** |
+| **4** | Garganta do Boitatá | `sanctum` | Onda 15 | `3.15×` | `3.2×` | **Boitatá, Soberano da Brasa** |
+
+- **Ritmo das Ondas**: Ondas 1–2 (abertura), Onda 3 (Elite: Tatu-Canastra), Onda 5 (Mini-Boss +5 esferas), Onda 7 (Elite Duplo: Pajé Corrompido + Bradador), Onda 10 (Chefe Final + Modo Infinito).
+
+---
+
+## 3. Guardiões Jogáveis (5 Arquétipos)
+
+| Guardião | Custo | Papel | Passiva Única | Especial (`[Q]`) |
+|---|---|---|---|---|
+| **Mapinguari** | Inicial | Tanque / Vanguarda | **Couraça de Pelo**: +25% Escudo inicial por onda | **Rugido da Boca Ventral**: 260% ATK em área + empurrão + restaura Escudo |
+| **Curupira** | 140 Ouro | Rastreador / Crítico | **Passos Trocados**: 4º ataque é Crítico garantido | **Saraivada de Brasas**: 10 flechas flamejantes com +30% Crítico |
+| **Cuca** | 260 Ouro | Bruxa / Área | **Caldeirão de Esporos**: +1 Esfera/abate + explosão | **Elixir do Pântano**: impacto ácido em área + queimadura pesada |
+| **Tupã-Guará** | 420 Ouro | Tempestade / Veloz | **Fúria do Redemoinho**: <60% HP = +35% vel. ataque | **Tempestade de Raios**: 6 raios em cadeia + cura 20% HP máx. |
+| **Iara** | 600 Ouro | Execução / Abismo | **Canto da Profundeza**: executa comuns <18% HP | **Afogamento Astral**: corte sombrio global + veneno + 25% cura |
+
+---
+
+## 4. Bestiário Sombrio (8 Entidades Base)
+- `slime` → **Sanguessuga do Brejo** (rápida, HP baixo)
+- `goblin` → **Anhangá Menor** (avanço veloz em enxame)
+- `archer` → **Matinta Perera** (ataque à distância)
+- `shieldbearer` → **Tatu-Canastra Encouraçado** (escudo absorvente antes do HP)
+- `brute` → **Capelobo** (alto HP e golpe pesado)
+- `shaman` → **Pajé Corrompido** (cura o aliado mais ferido a cada `3.2s`)
+- `necromancer` → **Pisadeira** (dano sombrio elevado à distância)
+- `dark_knight` → **Bradador** (elite veloz e blindado das ondas 3 e 7+)
+
+---
+
+## 5. Oferendas (20 Cartas), Evolução & 5 Sinergias
+- **Evolução de Cartas**:
+  - `Nv. 1 • Base` (`1.0×` bônus)
+  - `Nv. 2 • Desperta` (`1.25×` bônus + moldura obsidiana/ouro)
+  - `Nv. 3+ • Ancestral` (`1.50×` bônus + moldura dourada real consagrada)
+- **5 Sinergias (3 cartas da mesma categoria)**:
+  - *Ataque* → **Fúria da Mata** (+25% dano final, +10% cadência)
+  - *Defesa* → **Casca de Peroba** (regenera 15% do Escudo por onda, mín. 12, a cada 5s)
+  - *Crítico* → **Olho de Gavião-Real** (crítico gera +6 carga extra no Supremo)
+  - *Elemental* → **Praga do Boitatá** (inimigos envenenados explodem causando `1.2×` ATK em área)
+  - *Cálice* → **Oferenda do Cálice** (+1 portal `×2` extra + maior chance de Mega Esferas)
+
+---
+
+## 6. Física do Cálice Marajoara & Relíquias Permanentes
+- Pinos de madeira/maracá reativos, 2 Bumpers Rubi, 3–4 Portais móveis (`×2`, `×3`, `+3`) e 5 baldes (`[×2, ×1, ×3, ×1, ×2]`).
+- Evolução física automática acima do limite simultâneo: **Esferas de Ouro (1×)** → **Pepitas de Rubi (5×)** → **Cristais de Quartzo (10×)** mantendo `60 fps`.
+- **4 Relíquias Permanentes (6 Tiers: Bronze → Ferro → Prata → Ouro → Obsidiana → Celestial)**:
+  - **Tacape Ancestral** (+ATK), **Couro de Tapir** (+HP/+ARM), **Muiraquitã de Jade** (+CRIT/+Ouro) e **Cálice de Barro Marajoara** (+Esferas iniciais/+Bônus de Portal).
+
+---
+
+## 7. Adições v6 — Game Feel, Chefes & Acessibilidade
+- **Golpe Ancestral (chefes e mini-chefes)**: a cada `5,4–7,2s` o chefe fica imóvel e telegrafa por `1,05s` uma zona de impacto (raio `128px`) fixada na posição do guardião no instante da carga; ao concluir, causa `160% ATK` em área. Sair da zona ou usar a esquiva (invulnerabilidade) evita o dano. O chefe segura o golpe até entrar em cena. Com **Auto-Mov** ligado e sem comando manual, o guardião abandona a zona sozinho; quem joga manualmente precisa desviar.
+- **Combo de Runas com recompensa**: cada portal ativado soma +1 de combo (janela de `1,6s`). Coletar esferas com combo ≥ 3 rende `min(4, combo − 2)` esferas extras por coleta, exibidas no HUD ao vivo junto do melhor combo do despejo; os textos `+COMBO` sobre as urnas saem no máximo a cada `0,22s` para não empilhar.
+- **Controles touch**: em telas sensíveis ao toque (ou ponteiro "coarse") surgem botões `◀` `▶` de segurar para mover e um botão de esquiva sobre a arena; Esquiva e Supremo continuam clicáveis na barra inferior.
+- **Música procedural adaptativa**: trilha em Lá menor pentatônica gerada por Web Audio em 4 climas — *Terreiro* (menu), *Batalha* (baixo de berimbau + maracá), *Chefe* (tambores rituais, andamento mais rápido) e *Cálice* (melodia em sinos). Troca sozinha conforme a fase e respeita o botão de mudo.
+- **Pausa no despejo do Cálice**: trocar de aba pausa o despejo automaticamente; tecla de pausa e botão `Pausar/Retomar`.
+- **Títulos de vitória por capítulo**: *Mata Purificada!*, *Runas Silenciadas!*, *Lavra Libertada!*, *Brasa Apaziguada!*.
+
+## 8. Build
+- `npm install` falha dentro do Google Drive (milhares de arquivos pequenos). Use **`construir.bat`**: ele espelha os fontes para `%LOCALAPPDATA%\GobletVanguardBuild`, instala e compila lá (`tsc --noEmit && vite build`) e publica apenas o `dist/` de volta ao projeto. O **`jogar.bat`** serve somente o `dist/`.
+
+---
+
+## 9. Adições v7.0 — Chefes Únicos, Presságio no Altar & Cálice Dinâmico
+- **Chefes de Capítulo com Fase II (`≤ 50% HP`)**: ao cruzar metade da vida, cada chefe entra em *Fúria Ancestral* (hit-stop, tremor, áudio `playBossEnrage`, marcador de 50% e selo `FASE II` na barra de HP) e alterna o Golpe Ancestral com sua habilidade assinatura:
+  - **Cap. 1 — Pai-do-Mato**: *Chamado da Mata* (invoca 2–3 *Anhangás* com 55% HP, respeitando limite de 6 inimigos simultâneos) + escudo e cadência na Fase II.
+  - **Cap. 2 — Jurupari das Runas**: *Rajada Rúnica* (salva de 3–5 projéteis esquiváveis) + *Égide Rúnica* (+35% escudo) na Fase II.
+  - **Cap. 3 — Corpo-Seco da Lavra**: *Lavra Maldita* (slam que drena 6% HP ao acertar e deixa 1–2 poças roxo-rubras hostis no solo; ataques básicos drenam 3% HP na Fase II).
+  - **Cap. 4 — Boitatá, Soberano da Brasa**: *Sopro do Boitatá* (3–4 pilares sequenciais de fogo-fátuo deixando brasas ardentes hostis; o Golpe Ígneo também deixa brasa no chão).
+  - **Mini-Chefes**: mantêm o Golpe Ancestral e ganham `-15%` de cooldown na Fase II.
+  - **Auto-Mov consciente**: quando ativo e sem comando manual, reposiciona o guardião para fora de pilares e poças hostis.
+- **Presságio da Próxima Onda (Altar)**: `previewWaveComposition` compartilha a mesma lógica determinística (`buildWaveKinds`) de `generateWaveEnemies`, exibindo no Altar os sprites pixelados, contagens, categoria tática e dicas dos inimigos/chefe da próxima onda (incluindo elites extras do Diretor).
+- **Tabuleiro do Cálice Dinâmico**: 4 layouts geométricos por capítulo — *Grade da Sumaúma* (Cap. 1), *Funil de Itacoatiara* (Cap. 2), *Galerias do Garimpo* (Cap. 3) e *Caldeira de Brasa* (Cap. 4) — com **Pinos de Ouro** (`+2/+3 Ouro`/toque, cooldown `0,35s`, teto `24–36 Ouro`/despejo) e **Pinos de Brasa** (impulso extra + 35% de chance de `+1` esfera em esferas `1×`; também presentes em ondas `≥ 6`).
+- **Pulso do Cálice**: ação ativa durante o despejo (`1` carga base, `2` com sinergia *Oferenda do Cálice*). Acionável por `[Q]`, `Espaço`, clique no canvas ou botão lateral; emite anel expansivo e impulsiona as esferas ativas para cima sem resetar portais já ativados.
+- **Daltonismo & Áudio**: símbolos `$` / `▲` nos pinos especiais, bordas tracejadas com `⚠` / `▲` nos hazards hostis e 3 novos efeitos procedurais (`playBossEnrage`, `playGoldPeg`, `playChalicePulse`).
+
+---
+
+## 10. Adições v8.0 — Artes Pixel-Art dos Itens, 3 Novos Modos, Anomalias, Baú Marajoara & Encruzilhada
+- **16 Artes Pixel-Art em `public/art/items/`**: ícones dedicados em paleta obsidiana `#0b0e14` + ouro/terracota marajoara para as Relíquias Permanentes (*Tacape Ancestral*, *Couro de Tapir*, *Muiraquitã de Jade*), **Baú Marajoara**, **Encruzilhada dos Encantados** e todas as 11 categorias visuais das cartas/oferendas no Altar.
+- **4 Modos de Jogo**:
+  - **Campanha**: 4 capítulos × 10 ondas + Infinito.
+  - **Provação dos Soberanos (Boss Rush)**: os 4 chefes em sequência direta com escolta, `+8` esferas iniciais, Baú após cada chefe e `+60% Ouro`.
+  - **Ritual do Dia (Desafio Diário)**: seed determinística pela data local (`YYYY-MM-DD`) com guardião liberado gratuitamente por 24h, 2 mutadores globais e **Baú Diário (+150 Ouro)** na 1ª vitória do dia.
+  - **Frenesi do Abismo**: sobrevivência infinita desde a onda 1, anomalias rotativas a cada 3 ondas, chefes/baús a cada 5 ondas e `+8%/onda` de Ouro.
+- **Gameplay Dinâmico**:
+  - **4 Anomalias de Onda**: *Chuva de Brasas* (+25% Crítico), *Névoa do Garimpo* (+40% Ouro, +15% vel.), *Frenesi do Cálice* (+1 esfera/abate) e *Saci Dourado* (inimigo raro veloz que rende `+35 Ouro` e `+4 Esferas`).
+  - **Baú dos Encantados & 8 Relíquias de Run**: *Amuleto de Urucum*, *Pena de Harpia*, *Cachimbo do Saci*, *Lanterna de Fogo-Fátuo*, *Presa de Onça*, *Flauta de Taquara*, *Carapaça de Jade* e *Totem de Tupã*.
+  - **Encruzilhada dos Encantados**: encontro de 3 escolhas após ondas `3` e `7` (*Pacto da Fogueira*, *Fonte da Iara*, *Bolsa do Garimpeiro*).
+
+---
+
+## 11. Adições v8.1 — Alinhamento HD dos Sprites, Maestria, Conquistas, Contratos, Auto-Save & Mixagem
+- **Direção de Arte HD 32-bit Alinhada**: removidos os 4 ícones blocões `48×48` (`item-flask`, `item-coins`, `item-crown`, `item-droplet`), mantendo `public/art/items/` com **12 artes HD** fiéis aos sprites originais de `SPRITES/`. Limpeza conservadora executada nos **253 sprites** em `public/art/sprites/`, removendo `6.408` pontos escuros soltos de recorte sem alterar chamas, olhos ou detalhes claros.
+- **Maestria por Guardião (Nv. 1–5)**: cada run concede XP de Maestria ao guardião usado (`+6%/+12% ATK`, `+10% HP e +15 Escudo`, `+4% CRIT e +10% Supremo inicial`, `+3 Esferas iniciais`).
+- **12 Conquistas Folclóricas resgatáveis**: novas metas em Ouro na aba **Códice**, com badge verde pulsante indicando recompensas prontas para resgate.
+- **3 Contratos Ativos da Expedição**: missões rotativas na aba **Expedição** que pagam Ouro automaticamente e sorteiam um novo contrato ao concluir.
+- **Auto-Save / Retomar Expedição**: snapshot persistido em `localStorage` (`goblet_vanguard_active_run_v1`) após o Cálice, escolhas e avanço de onda, com banner **Retomar Expedição** no Terreiro.
+- **Áudio & Mixagem**: barramentos independentes `musicGain` e `sfxGain` (sliders `0–100%` em Ajustes), cancelamento limpo de timers ao mutar e variação musical de escala/timbre/percussão por capítulo (Mata, Sertão, Mina, Boitatá).
+- **Tela de Resultado Refinada**: exibe **DPS Médio**, **+XP de Maestria** (com aviso de level-up) e **Contratos concluídos** na expedição.
+
+
+---
+
+## 12. Atualização v9.0 — Combate Não-Genérico, Raízes de Evolução, Armas Supremas & Afinidade/Dissonância
+
+### Implementado na Fase 1 (v9.0)
+- **Ataques Básicos & Física Única por Guardião (`combat.ts` + `BattleCanvas.tsx`)**:
+  - **Mapinguari — Onda Sísmica Terrestre** (`seismic_wave`): rasga o solo perfurando múltiplos inimigos com empurrão em cadeia e fendas douradas. Especial abre 3 fendas sísmicas.
+  - **Curupira — Flechas Incandescentes** (`ember_arrow`): rajada ultra-veloz em leque; o 4º disparo perfura e deixa trilha de fogo. Especial chove 10 flechas diagonais do céu com 2 focos de brasa.
+  - **Cuca — Bomba Alquímica Parabólica** (`alchemy_bomb`): arremesso em arco com gravidade que explode no impacto/solo gerando nuvem ácida persistente. Especial cria 2 poças ácidas.
+  - **Tupã-Guará — Machado Trovejante Bumerangue** (`boomerang`): vai e volta perfurando inimigos na ida e na volta. Especial dispara 6 raios duplos com atordoamento de 0,45s.
+  - **Iara — Lâmina Abissal Teleguiada** (`homing_scythe`): curva líquida perseguindo o alvo mais ferido com vórtice d'água ao executar. Especial varre a arena com onda de maré.
+- **5 Armas Supremas Exclusivas** (1 Carta Assinatura + 1 Carta Base):
+  - *Tacape Sísmico de Ita*, *Arco Solar do Anhangá*, *Caldeirão da Peste Ancestral*, *Machado Tempestuoso de Tupã* e *Tridente das Águas Negras*.
+- **6 Fusões Ancestrais Universais**:
+  - *Brasa Venenosa*, *Rajada da Tempestade*, *Muralha de Ita*, *Dança da Onça*, *Pacto do Sangue Vivo* e *Cálice da Fartura*.
+- **Afinidade (`+25%`) & Dissonância (`-20%`) + Mutações Corrompidas**:
+  - Cartas alinhadas ao Guardião recebem `+25%` de escala; cartas conflitantes (incluindo *Fogo-Fátuo* na Iara) recebem `-20%`. Acumular **2 cartas dissonantes** na mesma expedição desperta uma **Mutação Corrompida** exclusiva de risco-recompensa (1× por expedição).
+- **UI & Persistência**:
+  - Altar com selos de Afinidade/Dissonância, dicas de combinação (`DESPERTA!`), prévia de atributos real (`applyUpgradeCardToStats`), barra de raízes ativas e banner celebratório.
+  - Aba **Guardiões** com estilo de ataque, afinidades e 2 raízes evolutivas.
+  - **Grimório de Raízes & Combinações** (`X/11 Descobertas`) no Códice com progresso salvo em `MetaSave.discoveredFusions`.
+
+### Próximas Fases Aprovadas
+- **Fase 2 (v9.1) — 50 Fases & Vilões Folclóricos Regionais**:
+  - Expansão para **5 Capítulos × 10 ondas = 50 fases**, adicionando o Capítulo 4 **Águas Negras do Amazonas (Boiúna / Cobra-Grande)** e movendo *Garganta do Boitatá* para o Capítulo 5 (41–50).
+  - Elenco exclusivo de vilões folclóricos por capítulo (mata, sertão, mina, rio, vulcão) com comportamentos próprios e entradas no Bestiário.
+- **Fase 3 (v9.2) — Expansão para 10 Guardiões Jogáveis**:
+  - Novos guardiões (*Saci-Pererê*, *Caipora*, *Mula-Sem-Cabeça*, *Boto-Cor-de-Rosa*, *Lobisomem do Sertão*) com ataques únicos, raízes, Armas Supremas, Afinidade/Dissonância, Maestria e artes HD 32-bit no padrão `SPRITES/`.
+
+
+---
+
+## 13. Atualização v9.5 — Santuário Sombrio Amazônico (UI/UX) & Pipeline de Sprites VFX
+
+### Design System & Menu Temático
+- **Paleta Santuário (`src/index.css` + `src/components/PixelUI.tsx`)**: substituição dos tons azulados genéricos (`#0b0e14` / `slate`) por obsidiana quente (`#0c0a08`), pedra lavrada (`#120e0b` / `#1a1410`), bronze envelhecido (`#4a3724` / `#5c4328`), ouro marajoara batido (`#fbbf24` / `#c2781a`), jade amazônico e urucum. Adicionados friso geométrico `.marajoara-fret`, divisor `.marajoara-divider`, pedestal `.sanctuary-pedestal-glow`, cantoneiras 16×16 e vagalumes `.animate-firefly`.
+- **Fundo Vivo em Tela Cheia & Cabeçalho Diegético (`src/App.tsx`)**: bioma selecionado em tela cheia com transição suave, vinheta quente, 12 vagalumes ambientes e medalhões de bronze (Ouro, Onda, Crít, Abates) integrados ao topo no menu.
+- **Menu Principal em 2 Colunas (`src/components/MainMenu.tsx`)**:
+  - **Esquerda — Palco Monumental do Guardião**: personagem grande (`h-40 w-40`) sobre pedestal rúnico ao lado do Cálice Marajoara flutuante, setas `◀/▶` para trocar Guardiões desbloqueados, alternância `Vigília/Especial`, barra de Maestria e CTA em ouro batido.
+  - **Direita — Altar Compacto**: 4 placas de modo em linha, mapa 2×2 de Regiões Assombradas e gaveta com abas (`Juramentos` | `Contratos`).
+  - Abas **Guardiões**, **Relíquias**, **Códice** e cartas de **Altar (`UpgradeShop.tsx`)** harmonizadas nos mesmos tons de pedra e bronze com friso marajoara.
+
+### Pipeline de Ataques HD (Nano Banana)
+- **`src/game/sprites.ts` + `src/components/BattleCanvas.tsx`**: mapeamento `VFX_ATTACK_URLS` para os 5 ataques básicos (`atk-*.png`) e 5 Armas Supremas (`sup-*.png`) em `public/art/vfx/`, função `getAttackVfxImage` com flag `HAS_VFX_PNG_ASSETS` (mantida `false` para evitar 404 enquanto os PNGs não são gerados) e brilho aditivo (`globalCompositeOperation = 'lighter'`) em críticos, Armas Supremas e Mutações Corrompidas.
+- *Status da cota do Nano Banana*: as 2 tentativas de geração das folhas em grade retornaram HTTP 429 (`RESOURCE_EXHAUSTED`, reset previsto em ~4h20m, por volta das 22:28 local). Assim que a cota liberar, basta gerar as 2 folhas, fatiar em `public/art/vfx/` e ativar `HAS_VFX_PNG_ASSETS = true`.
+
+
+## 14. v10.0 Completa — Combate por Turnos, Altar Limitado & Matriz Elemental
+Implementado em 2026-12-18/19:
+- **Roda Elemental de 5 Elementos** (`ELEMENT_META`, `getElementalMultiplier`): **Fogo > Veneno > Água > Fogo** (`+25%` eficácia / `-20%` resistência) + **Raio (Tempestade) > Terra** (`+25%` e `35%` perfuração de escudo).
+- **Algoritmo Determinístico de Recomendação** (`HERO_TACTICAL_PROFILES`, `ENEMY_TACTICAL_PROFILES`, `CHAPTER_TACTICAL_PROFILES`, `evaluateChapterHeroMatchup`, `getChapterRecommendations`): cruza elemento, arquétipos (`enxame`, `blindado`, `distancia`, `colosso`, `suporte`) e elemento do Chefe (peso dobro) em todos os 4 capítulos. Heróis em desvantagem recebem **+25% Ouro (Bônus de Audácia)**.
+- **UI `✦ Dica Tática` no Menu** (`MainMenu.tsx`): botão hover/clique em cada card de região abrindo o painel não-recortado com elementos, ameaças, Guardiões **Recomendados** e em **Desvantagem**, além de selos elementais no Pedestal e em `Guardiões`.
+- **Combate por Turnos Dinâmico** (`src/game/combat.ts`, `src/game/sprites.ts`, `BattleCanvas.tsx`):
+  - Escalada legível: Onda 1 = 1 inimigo (`ballReward >= 3`), Onda 2 = 2, Onda 3 = 3 (introduz *Tatu-Canastra*), Onda 5 = Mini-Chefe, Onda 10 = Chefe da região.
+  - Ciclo completo: `wave_intro` → `hero_ready` → `hero_acting` → `enemy_queue` (um monstro por vez) → `round_end` → próximo turno.
+  - **Rolamento Blindado do Tatu-Canastra**: gira o sprite e recupera `+25%` de carapaça ao atacar.
+  - **Telegráfico de Chefe em 2 turnos**: prepara em 1 turno (`⚠ PREPARA: ...`), permitindo ao jogador usar **`DEFENDER [E]`** (`-60%` de dano no especial, `+Escudo`, `+25% Supremo`, `+50% Brasa Ritual`).
+  - **Dock de 3 Orbes**: `ATACAR [Espaço]`, `DEFENDER [E]`, `SUPREMO [Q]`, `Auto-Turno: ON/OFF` (padrão `OFF`), mira clicável no canvas e `A/D` para alternar alvo.
+- **Altar Limitado** (`App.tsx`, `UpgradeShop.tsx`, `storage.ts`): `1` carta escolhida por visita (`2` em Boss Rush / ondas múltiplas de 5), `Sortear` não reseta o limite (`altarPicksUsed` persistido no `ActiveRunSnapshot`).
+- **Build & Testes**: `dist/assets/index-C1MbgmtA.js` (578,83 kB), `dist/assets/index-DjUJkOAX.css` (92,69 kB); `verify-v10.ts` (**6/6 PASS**), `verify-v9.ts` (**9/9 PASS**), `verify-v81.ts` (**5/5 PASS**).
+
+---
+
+## 15. Atualização v10.1 → v10.2 — Comando Manual, Instinto do Piloto, Ritmo Medido & Fim do Impasse
+Implementado em 2026-12-19 a 2026-12-25.
+
+### v10.1 — Golpes pesados e comando tático
+- **Golpes pesados** (`HEAVY_ATTACKS`, `armHeavyAttack` → `resolveEnemyStrike`): preparados em 1 turno (prato `⚠ PREPARA`) e caem no seguinte. Defender contra um golpe pesado vale **Bloqueio Perfeito**: 25% do dano, +30 de carga e contra-ataque de 0,7× ATQ. Bloqueio comum: 45% do dano e +8 de carga; defender sem ser atingido: +10.
+- **Auto-Turno ligado por padrão** (muda o "padrão OFF" da v10.0). `T` devolve o controle manual (orbes ATACAR/DEFENDER/SUPREMO); comando dado fora do turno do herói entra na fila (`FILA`) e dispara no próximo turno.
+
+### v10.2 — Motor
+- **Piloto com instinto** (`executeAutoHeroTurn`, `AUTO_PILOT_TUNING { heavyGuard: true, maxGuardStreak: 2, panicRatio: 0.5 }`): Supremo assim que carrega; defende golpe pesado telegrafado (a menos que todos os autores caiam no turno ou a sequência de defesas estourar); defende quando a ameaça do round passa de 50% da vida + escudo; alvo na ordem: escolhido pelo jogador > abate > curandeiro > maior ameaça por ponto de vida. O dock diz a decisão (`Piloto · Defesa / Avanço / Supremo / Ataque`).
+- **Pratos honestos**: golpe pesado a caminho aparece como `PREPARA`; o alvo focado mostra `ALVO · ABATE / AVANÇAR / BLOQUEADO` (`estimateHeroStrike`), e a estimativa acompanha a Brasa do Cálice.
+- **Correções de combate**: golpe a queima-roupa acerta (o segmento do projétil parte do corpo do herói); o avanço nunca divide a casa com um inimigo (sem casa livre, o ATACAR cai em quem bloqueia); perigo de chão hostil só fere quem está em cima; guarda de avanço não concede Bloqueio Perfeito; projétil sem perfuração não é interceptado por inimigo à frente do alvo.
+- **Sustentação inimiga com teto**: cura de Pajé/Cumadre = `menor(% da vida do alvo, ATQ × 1,2)`, com fator 0,35 e teto 0,6× ATQ em chefes; Barreira de Cipó 1,1× ATQ até somar 3× ATQ; Couraça da Boiúna 12% da vida até 40%; Manto do Romãozinho até 40% da vida; Carapaça do Tatu 25% → 15% por golpe.
+- **Fim do impasse**:
+  1. **Curandeiros não se curam nem se blindam** (`mostInjuredAlly` deixa o próprio de fora). "Aliado ferido" incluía a própria Cumadre: sozinha na onda 4 ela se curava +22 e se blindava +26 por turno e a luta contra o Lobisomem (ATQ 13) nunca terminava — 143 turnos com a vida cheia dos dois lados.
+  2. **Brasa do Cálice** (`getChaliceEmberStacks`, `getChaliceEmberMult`): passados `18 + 3 × onda` turnos da mesma onda, o Guardião causa **+20% de dano por turno** (teto de 50 pilhas), com aviso na arena e chip `🔥 Brasa +N%` no dock. O bônus deriva do turno, não acumula entre ondas e cobre qualquer fonte de impasse (Quartzo do Golem, dreno do Corpo-Seco, dupla de curandeiros).
+- **Ritmo**: vida dos inimigos +18% por onda (era 22%); reforços com 1 leve até a 6ª onda e o par da 7ª em diante (escolta do chefe nas ondas 5 e 10); mini-chefe com fator 1,0; ATQ base Mapinguari 20, Curupira 16, Cuca 22, Iara 23; respingo da Cuca 96; Supremo da Cuca cura 20% do HP máximo.
+- **Telas de resultado** usam o retrato do Guardião (`getHeroResultArtUrl`) para todos — não pede mais arquivo inexistente.
+
+### Medição
+- **Motor** (piloto automático, progressão ingênua de +3 ATQ por onda, sem melhoria de meta): média de ondas vencidas no capítulo 1 de 3,18 → **8,50**.
+- **Sonda de impasse** (10 Guardiões × ondas × capítulos 1–5, do ATQ 13 ao +6 por onda): 7 impasses antes → **0** depois; a onda real do Lobisomem termina em 33 turnos.
+- **Jogo real** (auto-play no navegador): Mapinguari vence o capítulo 1 em 5,3 min; os demais caem entre as ondas 4 e 9 sem upgrade de ATQ. O Lobisomem, que travava na onda 4, venceu a onda 10 em 8,0 min com a correção.
+- **Suítes**: motor `test-v102.mjs` **120/120**; smoke do combate manual **19/19**.
+
+### Pontos em aberto
+- Tupã-Guará e Lobisomem seguem acima dos outros Guardiões (não foram mexidos de propósito).
+- Capítulos 2 a 5 não foram reequilibrados: com equipamento base a média é de 5,1 / 3,1 ondas — a progressão de meta é que fecha a conta.

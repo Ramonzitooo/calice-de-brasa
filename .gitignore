@@ -1,0 +1,8 @@
+# Dependências
+node_modules/
+
+# Temporários do agente
+.qwen/
+
+# Logs
+*.log

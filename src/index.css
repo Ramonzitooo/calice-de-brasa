@@ -1,0 +1,604 @@
+@import "tailwindcss" source(".");
+@source "../index.html";
+
+:root {
+  --obsidian: #0b0e14;
+  --slate-surface: #111622;
+  --gold: #f59e0b;
+  --bronze: #5c4328;
+}
+
+@layer base {
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--obsidian);
+    color: #f5efe6;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Santuário Sombrio Amazônico — Obsidian #0b0e14, Slate #111622 & Marajoara Gold #f59e0b */
+.pixel-panel {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(17, 22, 34, 0.95) 0%, rgba(11, 14, 20, 0.97) 100%);
+  border: 2px solid #5c4328;
+  box-shadow:
+    inset 0 1px 0 rgba(217, 169, 98, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.72),
+    0 0 0 2px #07090d,
+    0 6px 18px rgba(0, 0, 0, 0.58);
+}
+
+.pixel-panel-gold {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(28, 24, 19, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
+  border: 2px solid #f59e0b;
+  box-shadow:
+    inset 0 2px 0 rgba(253, 224, 71, 0.24),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.78),
+    0 0 0 2px #07090d,
+    0 6px 20px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(245, 158, 11, 0.2);
+}
+
+.pixel-panel-emerald {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(12, 28, 24, 0.95) 0%, rgba(9, 16, 15, 0.97) 100%);
+  border: 2px solid #0d7a57;
+  box-shadow:
+    inset 0 2px 0 rgba(52, 211, 153, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.74),
+    0 0 0 2px #07090d,
+    0 6px 18px rgba(0, 0, 0, 0.58);
+}
+
+.pixel-panel-crimson {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(34, 15, 22, 0.95) 0%, rgba(11, 14, 20, 0.98) 100%);
+  border: 2px solid #a81b3d;
+  box-shadow:
+    inset 0 2px 0 rgba(251, 113, 133, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.76),
+    0 0 0 2px #07090d,
+    0 6px 18px rgba(0, 0, 0, 0.58);
+}
+
+/* Carved Marajoara Sanctuary Tabs */
+.sanctuary-tab {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(24, 26, 33, 0.95) 0%, rgba(13, 16, 22, 0.97) 100%);
+  border: 2px solid #5c4328;
+  color: #d7c6ae;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 208, 140, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.72),
+    0 3px 0 #07090d;
+  transition: all 140ms ease;
+}
+
+.sanctuary-tab:hover {
+  border-color: #c2781a;
+  color: #fef3c7;
+  background: linear-gradient(180deg, rgba(34, 31, 29, 0.96) 0%, rgba(17, 22, 34, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 224, 71, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.72),
+    0 3px 0 #07090d,
+    0 0 14px rgba(245, 158, 11, 0.2);
+}
+
+.sanctuary-tab-active {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, #f59e0b 0%, #c9730c 58%, #9a4c09 100%);
+  border: 2px solid #fef08a;
+  color: #160e04;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 18px rgba(254, 240, 138, 0.35),
+    inset 0 -3px 0 #78350f,
+    0 3px 0 #07090d,
+    0 0 22px rgba(245, 158, 11, 0.38);
+}
+
+@keyframes claimPulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sanctuary-claim-pulse {
+  position: relative;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 0 12px rgba(245, 158, 11, 0.22);
+}
+
+.sanctuary-claim-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border: 2px solid #fef08a;
+  box-shadow: 0 0 0 1px rgba(254, 240, 138, 0.65), 0 0 22px rgba(251, 191, 36, 0.46);
+  opacity: 0.35;
+  animation: claimPulse 1.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.shield-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f59e0b 0px,
+    #f59e0b 5px,
+    #b45309 5px,
+    #b45309 10px
+  );
+}
+
+.pixel-btn {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, #241c15 0%, #16110d 100%);
+  color: #efe6d8;
+  border: 2px solid #5c4328;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 208, 140, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.68),
+    0 3px 0 #070504;
+  transition:
+    transform 90ms ease,
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #31251b 0%, #1e1610 100%);
+  border-color: #d98d26;
+  color: #fef3c7;
+  box-shadow:
+    inset 0 1px 0 rgba(253, 224, 71, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.68),
+    0 3px 0 #070504,
+    0 0 16px rgba(217, 119, 6, 0.28);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.68),
+    0 1px 0 #070504;
+}
+
+.pixel-btn-gold {
+  position: relative;
+  border-radius: 0;
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 62%, #b45309 100%);
+  color: #1a1004;
+  border: 2px solid #fef08a;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 #78350f,
+    0 4px 0 #2d1203,
+    0 0 20px rgba(245, 158, 11, 0.34);
+  transition:
+    transform 90ms ease,
+    filter 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.pixel-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: #fffbeb;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -3px 0 #78350f,
+    0 4px 0 #2d1203,
+    0 0 28px rgba(251, 191, 36, 0.52);
+}
+
+.pixel-btn-gold:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 #78350f,
+    0 1px 0 #2d1203;
+}
+
+/* Marajoara stepped geometric fret border stripe */
+.marajoara-fret {
+  height: 5px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.55) 0px,
+    rgba(245, 158, 11, 0.55) 6px,
+    rgba(74, 55, 36, 0.35) 6px,
+    rgba(74, 55, 36, 0.35) 10px,
+    rgba(253, 224, 71, 0.45) 10px,
+    rgba(253, 224, 71, 0.45) 12px,
+    rgba(74, 55, 36, 0.35) 12px,
+    rgba(74, 55, 36, 0.35) 18px
+  );
+}
+
+.marajoara-divider {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(194, 120, 26, 0.45) 18%,
+    rgba(253, 224, 71, 0.72) 50%,
+    rgba(194, 120, 26, 0.45) 82%,
+    transparent 100%
+  );
+}
+
+.sanctuary-pedestal-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 158, 11, 0.36) 0%,
+    rgba(194, 120, 26, 0.16) 45%,
+    transparent 74%
+  );
+}
+
+/* Warm forest firefly / ember motes */
+@keyframes fireflyDrift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.9);
+    opacity: 0.15;
+  }
+  25% {
+    transform: translate(12px, -22px) scale(1.15);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-8px, -44px) scale(0.8);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate(16px, -68px) scale(1.1);
+    opacity: 0.78;
+  }
+}
+
+.animate-firefly {
+  animation: fireflyDrift 9s ease-in-out infinite;
+}
+
+/* Sculpted Steam-Grade Action Dock & Diegetic Skill Orbs */
+.game-dock {
+  background: linear-gradient(180deg, rgba(24, 18, 13, 0.92) 0%, rgba(11, 9, 7, 0.96) 100%);
+  border: 2px solid #6b4b28;
+  box-shadow:
+    inset 0 1px 0 rgba(253, 224, 71, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.78),
+    0 10px 28px rgba(0, 0, 0, 0.75);
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.skill-orb {
+  position: relative;
+  border-radius: 9999px;
+  border: 3px solid #78552d;
+  background: radial-gradient(circle at 35% 30%, #2a2016 0%, #110d09 70%, #090705 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.82),
+    inset 0 0 0 1px rgba(253, 224, 71, 0.14),
+    0 5px 14px rgba(0, 0, 0, 0.75);
+  transition: transform 110ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.skill-orb:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.skill-orb:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.skill-orb-ready {
+  border-color: #fde047;
+  box-shadow:
+    inset 0 0 14px rgba(251, 191, 36, 0.45),
+    0 0 18px rgba(245, 158, 11, 0.65),
+    0 4px 10px rgba(0, 0, 0, 0.8);
+}
+
+.skill-orb-ready::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 22px rgba(254, 240, 138, 0.7),
+    0 0 32px rgba(251, 146, 60, 0.95);
+  opacity: 0.4;
+  animation: orbPulse 1.6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.skill-orb-dodge {
+  border-color: #22d3ee;
+  box-shadow:
+    inset 0 0 12px rgba(34, 211, 238, 0.35),
+    0 0 18px rgba(34, 211, 238, 0.45),
+    0 5px 12px rgba(0, 0, 0, 0.78);
+}
+
+.hotkey-cap {
+  border: 1.5px solid #a16f33;
+  background: #120d09;
+  color: #fef08a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Stepped corner pixel cutout helper */
+.pixel-corners {
+  clip-path: polygon(
+    0 4px,
+    4px 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px)
+  );
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cutInSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(28px) scale(1.02);
+  }
+}
+
+@keyframes phaseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bannerPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes turnToastEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ultReadyRingPulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.combat-dock {
+  background: linear-gradient(180deg, rgba(17, 22, 34, 0.97) 0%, rgba(11, 14, 20, 0.99) 100%);
+  border-top: 2px solid #5c4328;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 158, 11, 0.24),
+    0 -8px 24px rgba(0, 0, 0, 0.72);
+}
+
+.animate-turn-toast {
+  animation: turnToastEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ult-ring-ready-pulse {
+  position: relative;
+}
+
+.ult-ring-ready-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(254, 240, 138, 0.38), rgba(245, 158, 11, 0.12));
+  box-shadow: inset 0 0 10px rgba(253, 224, 71, 0.8);
+  opacity: 0.25;
+  animation: ultReadyRingPulse 1.5s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes turnOrbReady {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes turnOrbAlert {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes turnOrbDenied {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.turn-orb-ready {
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+.turn-orb-ready::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  pointer-events: none;
+  box-shadow: 0 0 18px rgba(253, 224, 71, 0.9);
+  opacity: 0.35;
+  animation: turnOrbReady 1.2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.turn-orb-alert {
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.5);
+}
+
+.turn-orb-alert::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(251, 113, 133, 0.95);
+  opacity: 0.4;
+  animation: turnOrbAlert 0.55s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.turn-orb-denied {
+  animation: turnOrbDenied 0.28s linear 2;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-cut-in {
+  animation: cutInSlide 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-phase-in {
+  animation: phaseIn 0.28s ease-out forwards;
+}
+
+.animate-banner-pop {
+  animation: bannerPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-cut-in,
+  .animate-phase-in,
+  .animate-banner-pop,
+  .animate-turn-toast,
+  .ult-ring-ready-pulse,
+  .ult-ring-ready-pulse::after,
+  .animate-firefly,
+  .skill-orb-ready,
+  .skill-orb-ready::after,
+  .sanctuary-claim-pulse,
+  .sanctuary-claim-pulse::after,
+  .turn-orb-ready,
+  .turn-orb-ready::after,
+  .turn-orb-alert,
+  .turn-orb-alert::after,
+  .turn-orb-denied,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
