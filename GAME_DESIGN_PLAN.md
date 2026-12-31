@@ -268,3 +268,15 @@ Implementado em 2026-12-31. Primeira leva do plano de melhorias (`MELHORIAS_PESQ
 - **Testes de balanceamento versionados** (`vitest`, `tests/balance.test.ts`): migra o laboratório headless para regressão com seed fixa. 3 guardas no Capítulo 1 (piloto automático, +3 ATQ/onda, sem meta): **0 impasses**, **média ≥ 5.0 ondas**, **todo Guardião ≥ 3 ondas** (paridade). `npm test`. Protege a v10.3 contra regressões.
 - **Juice de vitória** (`canvas-confetti`, `src/game/celebrate.ts`): explosão de confete na paleta marajoara ao vencer capítulo + burst extra ao subir Maestria, com `disableForReducedMotion` (respeita acessibilidade). Ligado via `useEffect` em `App.tsx` na fase `victory`.
 - **Build & verificação**: `tsc --noEmit` + `vite build` limpos; `vitest` 3/3; `sw.js`/manifest servidos com 200 e conferidos no navegador sem erros de console/rede. `package-lock.json` versionado para installs reprodutíveis.
+
+---
+
+## 18. Atualização v10.5 — Atlas de Textura dos Sprites
+Implementado em 2026-12-31. Segunda leva do plano de melhorias.
+
+- **33 spritesheets → 6 atlas** (`public/art/sprites/atlas/atlas-0..5.png`): packing **MaxRects** (Best Short Side Fit) em 2048², recortado à caixa do conteúdo, padding 2px. Manifesto gerado `src/game/spriteAtlasManifest.ts` (`SPRITE_ATLAS` por URL de sheet + `SPRITE_ATLAS_URLS`).
+- **Integração transparente** (`sprites.ts`): `getSheetImage(url)` prefere o atlas e cai para o PNG individual se o atlas ainda carrega ou falhar; `drawSpriteSheetFrame` desenha a célula com offset `(x,y)` do manifesto. Os PNGs individuais permanecem como fallback — nada quebra se um atlas faltar.
+- **Preload enxuto**: `preloadAllFolkloreSprites` carrega os 6 atlas em vez de 33 sheets (menos requisições na abertura da batalha).
+- **Tradeoff medido**: os sheets individuais somam ~16,3M px (~62 MiB RGBA) e o preload já carregava todos; os atlas somam ~18M px (~69 MiB) — memória da mesma ordem, com **33→6 requisições**. Ganho real de carregamento; o salto de FPS virá com WebGL (PixiJS), que aproveita o atlas via batch de textura.
+- **Ferramenta**: empacotador em `%LOCALAPPDATA%\CaliceBalanceLab\pack-atlas.cjs` (sharp). Regerar após adicionar/trocar sprites: `node pack-atlas.cjs`.
+- **Verificação**: `tsc`/`vite` limpos, `vitest` 3/3, batalha real no navegador com sprites de guardião/inimigos renderizando corretamente do atlas, sem erros de console/rede.

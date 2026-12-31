@@ -12,6 +12,8 @@ import type {
 
 export type { VfxStripKey };
 
+import { SPRITE_ATLAS, SPRITE_ATLAS_URLS } from './spriteAtlasManifest';
+
 export const HAS_VFX_PNG_ASSETS = true;
 
 export interface SpriteSheetSpec {
@@ -871,6 +873,25 @@ export function getCachedImage(url: string): HTMLImageElement | null {
   return null;
 }
 
+/**
+ * Imagem fonte de um spritesheet: o atlas de textura quando o sheet está mapeado
+ * (menos requisições), com fallback para o PNG individual enquanto o atlas carrega
+ * ou se ele falhar. Sheets fora do manifesto usam o PNG individual diretamente.
+ */
+export function getSheetImage(url: string): HTMLImageElement | null {
+  const entry = SPRITE_ATLAS[url];
+  if (entry) {
+    const atlasImg = getCachedImage(entry.atlas);
+    if (atlasImg) return atlasImg;
+    const individual = imageCache.get(url);
+    if (individual && individual.state === 'ready' && individual.img.naturalWidth > 0) {
+      return individual.img;
+    }
+    return null;
+  }
+  return getCachedImage(url);
+}
+
 export function getHeroSpriteUrl(heroId: HeroId, suffix: string): string {
   return `./art/sprites/hero-${heroId}-${suffix}.png`;
 }
@@ -967,12 +988,29 @@ export function drawSpriteSheetFrame(
   centered = false,
   preloadedImg?: HTMLImageElement | null
 ): boolean {
-  const img = preloadedImg !== undefined ? preloadedImg : getCachedImage(spec.url);
-  if (!img) return false;
+  const atlasEntry = SPRITE_ATLAS[spec.url];
+  let img: HTMLImageElement | null;
+  let ox = 0;
+  let oy = 0;
+  let sheetW: number;
+  let sheetH: number;
+  if (atlasEntry) {
+    img = getCachedImage(atlasEntry.atlas);
+    if (!img) return false;
+    ox = atlasEntry.x;
+    oy = atlasEntry.y;
+    sheetW = atlasEntry.w;
+    sheetH = atlasEntry.h;
+  } else {
+    img = preloadedImg !== undefined ? preloadedImg : getCachedImage(spec.url);
+    if (!img) return false;
+    sheetW = img.naturalWidth;
+    sheetH = img.naturalHeight;
+  }
   const safeRow = Math.max(0, Math.min(spec.rows - 1, Math.floor(row)));
   const safeCol = Math.max(0, Math.min(spec.cols - 1, Math.floor(col)));
-  const cellW = img.naturalWidth / spec.cols;
-  const cellH = img.naturalHeight / spec.rows;
+  const cellW = sheetW / spec.cols;
+  const cellH = sheetH / spec.rows;
   const drawW = spec.frameW * spec.displayScale * extraScale;
   const drawH = spec.frameH * spec.displayScale * extraScale;
   const drawX = centered ? x - drawW / 2 : x - (spec.pivotX / spec.frameW) * drawW;
@@ -987,8 +1025,8 @@ export function drawSpriteSheetFrame(
   }
   ctx.drawImage(
     img,
-    safeCol * cellW,
-    safeRow * cellH,
+    ox + safeCol * cellW,
+    oy + safeRow * cellH,
     cellW,
     cellH,
     Math.round(drawX),
@@ -1011,16 +1049,11 @@ export function preloadAllFolkloreSprites(): void {
   for (const stageUrl of Object.values(STAGE_ASSET_URLS)) {
     getCachedImage(stageUrl);
   }
-  for (const spec of Object.values(HERO_SPRITE_SHEETS)) {
-    getCachedImage(spec.url);
+  // Atlas de textura cobre todos os sheets de guardiões/inimigos/chefes (incl. Boiúna)
+  // em poucas requisições; os PNGs individuais seguem como fallback no getSheetImage.
+  for (const atlasUrl of SPRITE_ATLAS_URLS) {
+    getCachedImage(atlasUrl);
   }
-  for (const spec of Object.values(ENEMY_SPRITE_SHEETS)) {
-    getCachedImage(spec.url);
-  }
-  for (const spec of Object.values(BOSS_SPRITE_SHEETS)) {
-    getCachedImage(spec.url);
-  }
-  getCachedImage(BOIUNA_SPRITE_SHEET.url);
 
   for (const assetUrl of [
     './art/bg-cup-board.png',
@@ -1305,7 +1338,7 @@ export function drawStylizedHero(
     dodgeTimer
   );
   const sheetSpec = HERO_SPRITE_SHEETS[heroId];
-  const sheetImg = getCachedImage(sheetSpec.url);
+  const sheetImg = getSheetImage(sheetSpec.url);
   const hasSheet = sheetImg !== null;
   const bob =
     !hasSheet && (clip === 'idle' || clip === 'guard')
@@ -1574,7 +1607,7 @@ export function drawStylizedEnemy(
   const sheetSpec = enemy.isBoss
     ? getBossSpriteSheet(chapterId, enemy.bossVariant)
     : ENEMY_SPRITE_SHEETS[enemy.kind as Exclude<EnemyKind, 'boss'>];
-  const sheetImg = getCachedImage(sheetSpec.url);
+  const sheetImg = getSheetImage(sheetSpec.url);
   const hasSheet = sheetImg !== null;
   const bob =
     !hasSheet && !isWalking && enemy.attackLungeTimer <= 0
