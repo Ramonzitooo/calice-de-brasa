@@ -254,6 +254,18 @@ export const WAVE_ANOMALIES: Record<WaveAnomalyId, WaveAnomalyDef> = {
     description: 'Cada abate restaura 4% do HP máximo do Guardião.',
     badgeColor: '#2dd4bf',
   },
+  pedra_afiar: {
+    id: 'pedra_afiar',
+    name: 'Pedra de Afiar',
+    description: '+15% de Ataque do Guardião durante toda a onda.',
+    badgeColor: '#f87171',
+  },
+  neblina_protetora: {
+    id: 'neblina_protetora',
+    name: 'Neblina Protetora',
+    description: '+20 de Escudo inicial e +20 de Escudo por onda nesta onda.',
+    badgeColor: '#93c5fd',
+  },
 };
 
 export function getWaveAnomaly(
@@ -263,7 +275,7 @@ export function getWaveAnomaly(
   seedOffset = 0
 ): WaveAnomalyDef | null {
   if (wave <= 1 || mode === 'boss_rush') return null;
-  const order: WaveAnomalyId[] = ['ember_rain', 'gold_fog', 'chalice_frenzy', 'golden_spirit', 'iara_tide'];
+  const order: WaveAnomalyId[] = ['ember_rain', 'gold_fog', 'chalice_frenzy', 'golden_spirit', 'iara_tide', 'pedra_afiar', 'neblina_protetora'];
   if (mode === 'abyss_frenzy') {
     const bucket = Math.floor((wave - 2) / 3);
     const id = order[(bucket + chapterId + Math.abs(seedOffset)) % order.length];

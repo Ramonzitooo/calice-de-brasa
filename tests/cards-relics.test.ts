@@ -62,4 +62,26 @@ describe('cartas de Altar e relíquias de run', () => {
     expect(next.bonusUltPerKill).toBe(before.bonusUltPerKill + 10);
     expect(next.runRelics).toContain('pena_guara');
   });
+
+  it('Garra da Onça-Preta aumenta ATK e dano crítico', () => {
+    const card = UPGRADE_CARDS.find((c) => c.id === 'garra_onca')!;
+    const before = base();
+    const { nextStats } = applyUpgradeCardToStats(before, card);
+    expect(nextStats.atk).toBeGreaterThan(before.atk);
+    expect(nextStats.critMult).toBeGreaterThan(before.critMult);
+  });
+
+  it('Casca de Tatu-Canastra aumenta armadura e escudo por onda', () => {
+    const card = UPGRADE_CARDS.find((c) => c.id === 'casca_tatu')!;
+    const before = base();
+    const { nextStats } = applyUpgradeCardToStats(before, card);
+    expect(nextStats.armor).toBeGreaterThan(before.armor);
+    expect(nextStats.waveShield).toBeGreaterThan(before.waveShield);
+  });
+
+  it('Olho de Tucano concede +6% crítico (teto 95%)', () => {
+    const before = base();
+    const next = applyRunRelicImmediate(before, 'olho_tucano');
+    expect(next.critChance).toBeCloseTo(Math.min(0.95, before.critChance + 0.06), 5);
+  });
 });

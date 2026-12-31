@@ -152,6 +152,38 @@ export const BASE_UPGRADE_CARDS: UpgradeCard[] = [
     }),
   },
   {
+    id: 'garra_onca',
+    name: 'Garra da Onça-Preta',
+    description: '+6 de Ataque e +10% de dano crítico.',
+    getDescription: (_lvl, evo) =>
+      `+${Math.round(6 * evo.scaleMultiplier)} de Ataque e +${Math.round(10 * evo.scaleMultiplier)}% de dano crítico.`,
+    rarity: 'epic',
+    category: 'Ataque',
+    cost: 12,
+    icon: 'claw',
+    apply: (s, _lvl, evo) => ({
+      ...s,
+      atk: s.atk + Math.round(6 * evo.scaleMultiplier),
+      critMult: Number((s.critMult + 0.1 * evo.scaleMultiplier).toFixed(2)),
+    }),
+  },
+  {
+    id: 'casca_tatu',
+    name: 'Casca de Tatu-Canastra',
+    description: '+3 de Armadura e +25 de Escudo por onda.',
+    getDescription: (_lvl, evo) =>
+      `+${Math.round(3 * evo.scaleMultiplier)} de Armadura e +${Math.round(25 * evo.scaleMultiplier)} de Escudo por onda.`,
+    rarity: 'rare',
+    category: 'Defesa',
+    cost: 8,
+    icon: 'shield',
+    apply: (s, _lvl, evo) => ({
+      ...s,
+      armor: s.armor + Math.round(3 * evo.scaleMultiplier),
+      waveShield: s.waveShield + Math.round(25 * evo.scaleMultiplier),
+    }),
+  },
+  {
     id: 'rapid_tempo',
     name: 'Bote da Sucuri',
     description: 'Ataca mais rápido (+chance de Golpe Extra no turno e +4% carga Suprema/abate).',

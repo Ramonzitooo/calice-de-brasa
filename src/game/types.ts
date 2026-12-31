@@ -223,7 +223,9 @@ export type WaveAnomalyId =
   | 'gold_fog'
   | 'chalice_frenzy'
   | 'golden_spirit'
-  | 'iara_tide';
+  | 'iara_tide'
+  | 'pedra_afiar'
+  | 'neblina_protetora';
 
 export interface WaveAnomalyDef {
   id: WaveAnomalyId;
@@ -265,7 +267,8 @@ export type RunRelicId =
   | 'tambor_trovao'
   | 'amuleto_paje'
   | 'presa_morcego'
-  | 'pena_guara';
+  | 'pena_guara'
+  | 'olho_tucano';
 
 export interface RunRelicDef {
   id: RunRelicId;

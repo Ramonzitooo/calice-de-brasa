@@ -188,6 +188,13 @@ export const RUN_RELICS: RunRelicDef[] = [
     imageUrl: './art/items/item-sparkles.png',
     rarity: 'rare',
   },
+  {
+    id: 'olho_tucano',
+    name: 'Olho de Tucano',
+    description: '+6% de chance de Acerto Crítico.',
+    imageUrl: './art/items/item-crosshair.png',
+    rarity: 'rare',
+  },
 ];
 
 export function draftRunRelics(owned: RunRelicId[], count = 3): RunRelicDef[] {
@@ -216,6 +223,8 @@ export function applyRunRelicImmediate(stats: RunHeroStats, relicId: RunRelicId)
     next.lifesteal += 0.08;
   } else if (relicId === 'pena_guara') {
     next.bonusUltPerKill += 10;
+  } else if (relicId === 'olho_tucano') {
+    next.critChance = Math.min(0.95, Number((next.critChance + 0.06).toFixed(2)));
   }
   return next;
 }

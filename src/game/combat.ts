@@ -676,6 +676,12 @@ export function createBattleState(
     );
   }
   const anomaly = getWaveAnomaly(wave, chapter.id, mode, dailySeed);
+  if (anomaly?.id === 'pedra_afiar') {
+    preparedStats.atk = Math.round(preparedStats.atk * 1.15);
+  } else if (anomaly?.id === 'neblina_protetora') {
+    preparedStats.waveShield += 20;
+    preparedStats.shield += 20;
+  }
   const director = evaluateWaveDirector(wave, chapter, preparedStats, directorMemory);
   const enemies = generateWaveEnemies(
     wave,
