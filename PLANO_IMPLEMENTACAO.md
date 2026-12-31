@@ -15,24 +15,20 @@ Legenda: esforço em sessões; risco baixo/médio/alto; validação obrigatória
 - UX de entrada: onboarding curto (1×) + painel de Configurações centralizado (engrenagem). ✔
 - Validação: vitest verde + link público abre + onboarding aparece 1×. ✔
 
-## Fase 2 — Profundidade de conteúdo (médio risco)
-- Novo Guardião (11º) ou novo capítulo + chefe (dados + spritesheet + balanceamento).
-- Mais cartas/relíquias/eventos de Encruzilhada; novo modo ou variedade no Ritual do Dia.
-- Validação: laboratório headless + regressão + playtest no navegador.
+## Fase 2 — Profundidade de conteúdo (médio risco) — 🟡 incremento entregue (v10.18)
+- ✔ 3 cartas de Altar + 1 relíquia (Pena de Guará), testadas (17/17).
+- Pendente: novo Guardião/capítulo+chefe (exige arte nova → Fase 4), novos modos/eventos.
 
-## Fase 3 — Performance / render WebGL (alto esforço)
-- Profiling de FPS (batalha + Cálice) antes de qualquer migração.
-- Migrar render para PixiJS v8 (WebGL/WebGPU) reaproveitando o atlas (v10.5); motor de jogo intacto.
-- Validação: FPS antes/depois + regressão visual.
+## Fase 3 — Performance / render WebGL (alto esforço) — 🟡 incremento entregue (v10.19)
+- ✔ `performanceMode` (DPR 1 nos dois canvas) para máquinas fracas; toggle em Configurações.
+- Pendente: profiling de FPS + migração completa do render para PixiJS v8 (atlas já pronto).
 
-## Fase 4 — Arte & áudio (médio/alto risco)
-- Arte AI validada frame a frame só para conteúdo novo (não regenerar sheets bons).
-- Áudio: howler.js para SFX robustos + música adaptativa por capítulo/Febre.
-- Validação: conferência visual/auditiva + playtest.
+## Fase 4 — Arte & áudio (médio/alto risco) — 🟡 incremento entregue (v10.19)
+- ✔ SFX procedurais novos (pino de Divisão, conquista).
+- Pendente: arte AI validada para Guardião/chefe novo; howler.js + música adaptativa.
 
-## Fase 5 — Meta & live-ops (baixo/médio risco)
-- Conquistas, variedade no Ritual do Dia, profundidade de Ascensão.
-- Save na nuvem (export/import já existe) + telemetria de balanceamento anonimizada.
-- Validação: fluxos de save/conquista + regressão.
+## Fase 5 — Meta & live-ops (baixo/médio risco) — 🟡 incremento entregue (v10.19)
+- ✔ +2 conquistas; backup/transferência de save (copiar/baixar/importar) em Configurações.
+- Pendente: variedade no Ritual do Dia, profundidade de Ascensão, save na nuvem, telemetria.
 
 Ordem recomendada: 1 → 2 → 3 → 4 → 5.
