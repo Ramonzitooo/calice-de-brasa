@@ -112,15 +112,11 @@ import {
 import { sound } from './game/sound';
 import { getHeroResultArtUrl } from './game/sprites';
 import { celebrateVictory, celebrateLevelUp } from './game/celebrate';
+import { useMetaStore } from './game/metaStore';
 import {
   clearActiveRun,
   loadActiveRun,
-  loadMetaSave,
-  loadSettings,
   saveActiveRun,
-  saveMetaSave,
-  saveSettings,
-  type GameSettings,
 } from './game/storage';
 import type {
   AchievementId,
@@ -188,7 +184,7 @@ function mergeWaveTelemetry(acc: RunTelemetry, waveStats: RunTelemetry): RunTele
 }
 
 export default function App() {
-  const [save, setSave] = useState<MetaSave>(() => loadMetaSave());
+  const save = useMetaStore((s) => s.save);
   const [gameMode, setGameMode] = useState<GameModeId>('campaign');
   const [runSeedCode, setRunSeedCode] = useState<string>(() => generateRunSeedCode());
   const [selectedOaths, setSelectedOaths] = useState<OathId[]>([]);
@@ -251,7 +247,11 @@ export default function App() {
   const [directorMemory, setDirectorMemory] = useState<RunDirectorMemory>(() =>
     createInitialDirectorMemory()
   );
-  const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
+  const settings = useMetaStore((s) => s.settings);
+  const updateSettings = useMetaStore((s) => s.updateSettings);
+  const toggleAutoTurn = useMetaStore((s) => s.toggleAutoTurn);
+  const toggleMute = useMetaStore((s) => s.toggleMute);
+  const toggleSpeed = useMetaStore((s) => s.toggleSpeed);
   const [selectedRootsByHero, setSelectedRootsByHero] = useState<Partial<Record<HeroId, string>>>({});
   const [confirmExit, setConfirmExit] = useState(false);
   const [grimoireOpen, setGrimoireOpen] = useState(false);
@@ -260,21 +260,11 @@ export default function App() {
     sound.setMuted(settings.muted);
     sound.setMusicVolume(settings.musicVolume);
     sound.setSfxVolume(settings.sfxVolume);
-    saveSettings(settings);
     document.documentElement.style.fontSize = `${Math.round(16 * settings.uiScale)}px`;
   }, [settings]);
 
   const speedMultiplier = settings.speedMultiplier;
   const muted = settings.muted;
-
-  const updateSettings = useCallback((next: GameSettings) => {
-    setSettings(next);
-  }, []);
-
-  // Auto-Turno (v10.1): persistido — a escolha vale para as próximas batalhas
-  const toggleAutoTurn = useCallback(() => {
-    setSettings((prev) => ({ ...prev, autoTurn: !prev.autoTurn }));
-  }, []);
 
   const handleOpenGrimoire = useCallback(() => {
     setGrimoireOpen(true);
@@ -369,18 +359,15 @@ export default function App() {
     );
   }, [phase, wave, gameMode, activeChapter.id, activeChapter.wavesPerChapter]);
 
-  const updateSave = useCallback((updater: (prev: MetaSave) => MetaSave) => {
-    setSave((prev) => {
-      const next = updater(prev);
-      saveMetaSave(next);
-      return next;
-    });
-  }, []);
+  const updateSave = useMetaStore((s) => s.updateSave);
+  const replaceSave = useMetaStore((s) => s.replaceSave);
 
-  const handleReplaceSave = useCallback((nextSave: MetaSave) => {
-    saveMetaSave(nextSave);
-    setSave(nextSave);
-  }, []);
+  const handleReplaceSave = useCallback(
+    (nextSave: MetaSave) => {
+      replaceSave(nextSave);
+    },
+    [replaceSave]
+  );
 
   const handleToggleOath = useCallback((oathId: OathId) => {
     sound.playUiClick();
@@ -1507,10 +1494,6 @@ export default function App() {
     setPhase('cup_drop');
   }, []);
 
-  const toggleMute = useCallback(() => {
-    setSettings((prev) => ({ ...prev, muted: !prev.muted }));
-  }, []);
-
   const heroDef = useMemo(() => HEROES[heroStats.heroId], [heroStats.heroId]);
   const hpPercent = Math.max(0, Math.min(100, (heroStats.hp / heroStats.maxHp) * 100));
   const menuBackdropUrl = useMemo(() => {
@@ -1765,12 +1748,7 @@ export default function App() {
               <PixelButton
                 variant={speedMultiplier === 2 ? 'gold' : 'obsidian'}
                 size="sm"
-                onClick={() =>
-                  setSettings((prev) => ({
-                    ...prev,
-                    speedMultiplier: prev.speedMultiplier === 1 ? 2 : 1,
-                  }))
-                }
+                onClick={toggleSpeed}
                 title={`Velocidade ${speedMultiplier}×`}
                 className="font-mono-num shrink-0 whitespace-nowrap px-2.5 py-1.5"
               >

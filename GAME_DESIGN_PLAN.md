@@ -280,3 +280,12 @@ Implementado em 2026-12-31. Segunda leva do plano de melhorias.
 - **Tradeoff medido**: os sheets individuais somam ~16,3M px (~62 MiB RGBA) e o preload já carregava todos; os atlas somam ~18M px (~69 MiB) — memória da mesma ordem, com **33→6 requisições**. Ganho real de carregamento; o salto de FPS virá com WebGL (PixiJS), que aproveita o atlas via batch de textura.
 - **Ferramenta**: empacotador em `%LOCALAPPDATA%\CaliceBalanceLab\pack-atlas.cjs` (sharp). Regerar após adicionar/trocar sprites: `node pack-atlas.cjs`.
 - **Verificação**: `tsc`/`vite` limpos, `vitest` 3/3, batalha real no navegador com sprites de guardião/inimigos renderizando corretamente do atlas, sem erros de console/rede.
+
+---
+
+## 19. Atualização v10.6 — Estado Persistente em zustand + Correção de Segurança
+Implementado em 2026-12-31. Terceira leva do plano de melhorias.
+
+- **zustand no meta-jogo** (`src/game/metaStore.ts`): o `MetaSave` (progressão) e o `GameSettings` saem dos `useState` do `App.tsx` para um store `useMetaStore`. Cada ação (`updateSave`, `replaceSave`, `updateSettings`, `toggleAutoTurn`, `toggleMute`, `toggleSpeed`) **centraliza a persistência** em `localStorage` — os componentes não chamam mais `saveMetaSave`/`saveSettings` manualmente. O efeito de `settings` no `App.tsx` passou a só aplicar áudio/escala de UI (a gravação é do store). Leituras de `save`/`settings` mantêm os mesmos nomes via seletores, então o resto do componente não mudou.
+- **Segurança (Dependabot)**: `vitest` `3.2.4 → 4.1.12` elimina os 2 alertas **críticos** (tinypool RCE) e os de path traversal do `@vitest/mocker`/vitest — todos dev-only (não afetam o `dist` estático). Restam 5 alertas medium/low de `glob`/`minimatch` (transitivos de tooling de build/teste, sem risco no jogo publicado).
+- **Verificação**: `tsc`/`vite` limpos, `vitest` 3/3; no navegador o menu carrega o save do store, o toggle de áudio persiste via store e a batalha roda sem erros de console/rede.
