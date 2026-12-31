@@ -363,3 +363,17 @@ Implementado em 2026-12-31. Pedido: "a parte do cálice precisa de mais variaç�
 - **Posição varia por onda**: exactly 1 pino `split` por tabuleiro, escolhido por `(wave*7 + chapterId*3) % candidatos` — cada onda/capítulo tem a surpresa num lugar diferente.
 - **Layout espelhado em ondas ímpares**: o grid de pinos é espelhado horizontalmente (`x = BOARD_WIDTH - x`), então o tabuleiro alterna de lado a cada onda, dobrando a variedade de layouts sem arte nova.
 - **Verificação headless**: `createCupBoard` ondas 1/2/3 → 1 pino `split` cada, em posições distintas; `tsc`/`vite` limpos; regressão 3/3; tabule conferido no navegador (pino ciano visível, layout espelhado, portais/baldes intactos, sem erros).
+
+---
+
+## 28. Atualização v10.15 — Cálice com Assinatura por Guardião
+Implementado em 2026-12-31. Pedido: "variações para cada tipo de herói no cálice".
+
+- **`HERO_CUP_SIGNATURE`** (`physics.ts`): cada Guardião puxa o tabuleiro do Cálice para o seu elemento, convertendo pinos normais em pinos temáticos em posições determinísticas (hash do herói + onda):
+  - **Mapinguari / Lobisomem** (Terra/bruto): +2 bumpers.
+  - **Curupira / Mula** (Fogo): +3 ember; **Vitória-Régia**: +2 ember.
+  - **Cuca / Saci** (ouro/veneno): +3 gold; **Iara**: +2 gold.
+  - **Tupã-Guará / Boto** (raio/encanto): +2 split.
+- Bumpers convertidos recebem `radius 13` + `isBumper` para colisão/visual coerentes.
+- Combinado com o layout por capítulo (v10.14), o espelhamento por onda e o pino de Divisão, cada combinação herói×capítulo×onda gera um tabuleiro distinto.
+- **Verificação headless**: distribuição de pinos difere por herói (ex.: mapinguari bumper 4, cuca gold 5, tupa split 3); `tsc`/`vite` limpos; regressão 3/3.

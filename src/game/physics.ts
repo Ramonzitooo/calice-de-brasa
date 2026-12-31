@@ -200,6 +200,19 @@ function resolvePegKind(chapterId: ChapterId, row: number, col: number): PegKind
   return 'normal';
 }
 
+const HERO_CUP_SIGNATURE: Record<HeroId, { kind: PegKind; count: number }> = {
+  mapinguari: { kind: 'bumper', count: 2 },
+  curupira: { kind: 'ember', count: 3 },
+  cuca: { kind: 'gold', count: 3 },
+  tupa_guara: { kind: 'split', count: 2 },
+  iara: { kind: 'gold', count: 2 },
+  saci_perere: { kind: 'gold', count: 3 },
+  lobisomem: { kind: 'bumper', count: 2 },
+  mula_sem_cabeca: { kind: 'ember', count: 3 },
+  boto_cor_de_rosa: { kind: 'split', count: 2 },
+  vitoria_regia: { kind: 'ember', count: 2 },
+};
+
 export function createCupBoard(
   initialBalls: number,
   wave: number,
@@ -268,6 +281,24 @@ export function createCupBoard(
   // Ondas ímpares espelham o layout horizontalmente para variar o tabuleiro.
   if (wave % 2 === 1) {
     for (const p of pegs) p.x = BOARD_WIDTH - p.x;
+  }
+
+  // Assinatura de Cálice por Guardião: cada herói puxa o tabuleiro para o seu
+  // elemento (mais bumpers/brasas/ouro/divisão), em posições determinísticas.
+  const sig = HERO_CUP_SIGNATURE[heroId];
+  if (sig) {
+    const normals = pegs.filter((p) => p.kind === 'normal');
+    let hash = 0;
+    for (const ch of heroId) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    for (let i = 0; i < sig.count && normals.length > 0; i++) {
+      const idx = (hash + wave * 5 + i * 11) % normals.length;
+      const peg = normals[idx];
+      peg.kind = sig.kind;
+      if (sig.kind === 'bumper') {
+        peg.isBumper = true;
+        peg.radius = 13;
+      }
+    }
   }
 
   const gates: MultiplierGate[] = [];
