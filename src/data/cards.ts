@@ -105,6 +105,53 @@ export const BASE_UPGRADE_CARDS: UpgradeCard[] = [
     }),
   },
   {
+    id: 'coracao_sumauma',
+    name: 'Coração de Sumaúma',
+    description: '+40 de HP Máximo e restaura 40 de Vida.',
+    getDescription: (_lvl, evo) =>
+      `+${Math.round(40 * evo.scaleMultiplier)} de HP Máximo e restaura ${Math.round(40 * evo.scaleMultiplier)} de Vida.`,
+    rarity: 'rare',
+    category: 'Defesa',
+    cost: 8,
+    icon: 'heart',
+    apply: (s, _lvl, evo) => {
+      const gain = Math.round(40 * evo.scaleMultiplier);
+      const maxHp = s.maxHp + gain;
+      return { ...s, maxHp, hp: Math.min(maxHp, s.hp + gain) };
+    },
+  },
+  {
+    id: 'olho_gaviao',
+    name: 'Olho de Gavião-Real',
+    description: '+8% de chance de Acerto Crítico.',
+    getDescription: (_lvl, evo) =>
+      `+${Math.round(8 * evo.scaleMultiplier)}% de chance de Acerto Crítico.`,
+    rarity: 'rare',
+    category: 'Crítico',
+    cost: 8,
+    icon: 'crosshair',
+    apply: (s, _lvl, evo) => ({
+      ...s,
+      critChance: Math.min(0.95, Number((s.critChance + 0.08 * evo.scaleMultiplier).toFixed(2))),
+    }),
+  },
+  {
+    id: 'espinhos_vitoria',
+    name: 'Espinhos da Vitória-Régia',
+    description: '+15% de dano refletido como Veneno e +2 de Veneno/s.',
+    getDescription: (_lvl, evo) =>
+      `+${Math.round(15 * evo.scaleMultiplier)}% de dano refletido como Veneno e +${Math.round(2 * evo.scaleMultiplier)} de Veneno/s.`,
+    rarity: 'rare',
+    category: 'Elemental',
+    cost: 8,
+    icon: 'thorns',
+    apply: (s, _lvl, evo) => ({
+      ...s,
+      thornsRatio: Number((s.thornsRatio + 0.15 * evo.scaleMultiplier).toFixed(2)),
+      poisonDps: s.poisonDps + Math.round(2 * evo.scaleMultiplier),
+    }),
+  },
+  {
     id: 'rapid_tempo',
     name: 'Bote da Sucuri',
     description: 'Ataca mais rápido (+chance de Golpe Extra no turno e +4% carga Suprema/abate).',

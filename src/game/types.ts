@@ -264,7 +264,8 @@ export type RunRelicId =
   | 'escama_boiuna'
   | 'tambor_trovao'
   | 'amuleto_paje'
-  | 'presa_morcego';
+  | 'presa_morcego'
+  | 'pena_guara';
 
 export interface RunRelicDef {
   id: RunRelicId;

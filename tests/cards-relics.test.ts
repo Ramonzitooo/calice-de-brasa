@@ -39,4 +39,27 @@ describe('cartas de Altar e relíquias de run', () => {
     const twice = applyRunRelicImmediate(once, 'presa_morcego');
     expect(twice.lifesteal).toBeCloseTo(once.lifesteal, 5);
   });
+
+  it('Coração de Sumaúma aumenta HP máximo e cura', () => {
+    const card = UPGRADE_CARDS.find((c) => c.id === 'coracao_sumauma')!;
+    const before = base();
+    const { nextStats } = applyUpgradeCardToStats(before, card);
+    expect(nextStats.maxHp).toBeGreaterThan(before.maxHp);
+    expect(nextStats.hp).toBeGreaterThan(before.hp);
+  });
+
+  it('Olho de Gavião-Real aumenta chance crítica (teto 95%)', () => {
+    const card = UPGRADE_CARDS.find((c) => c.id === 'olho_gaviao')!;
+    const before = base();
+    const { nextStats } = applyUpgradeCardToStats(before, card);
+    expect(nextStats.critChance).toBeGreaterThan(before.critChance);
+    expect(nextStats.critChance).toBeLessThanOrEqual(0.95);
+  });
+
+  it('Pena de Guará concede +10 de carga Suprema por abate', () => {
+    const before = base();
+    const next = applyRunRelicImmediate(before, 'pena_guara');
+    expect(next.bonusUltPerKill).toBe(before.bonusUltPerKill + 10);
+    expect(next.runRelics).toContain('pena_guara');
+  });
 });

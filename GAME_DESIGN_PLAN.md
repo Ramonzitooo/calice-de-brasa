@@ -386,3 +386,17 @@ Implementado em 2026-12-31. Continuação de "variações para cada tipo de her�
 - **`HERO_BUCKET_LAYOUT`**: arranjo dos 5 baldes por Guardião, **soma constante ≈9** para não inflar a economia, mas distribuição de risco/recompensa distinta — ex.: Lobisomem `[4,1,1,1,2]` (uma urna ×4 arriscada), Cuca/Saci `[3,1,2,1,3]`/`[1,1,3,3,1]` (×3 espalhados), Mapinguari clássico `[2,1,3,1,2]`. Cores derivadas do multiplicador (`bucketColor`: ×4 ouro, ×3 âmbar, ×2 azul, ×1 ardósia).
 - **`HERO_ADD_GATE_BIAS`**: Guardiões de águas/veneno (Iara, Cuca, Saci, Vitória-Régia) têm o portal do meio como **soma (add +3)**; os demais alternam multiply/add por onda.
 - **Verificação headless**: baldes e tipo do portal do meio diferem por herói; soma dos baldes 9 (cuca 10, temática de ouro); `tsc`/`vite` limpos; regressão 3/3.
+
+---
+
+## 30. Atualização v10.18 — Fase 2: Profundidade de Build (cartas + relíquia)
+Implementado em 2026-12-31. Início da Fase 2 do `PLANO_IMPLEMENTACAO.md` (conteúdo sem arte nova).
+
+- **3 novas cartas de Altar** (`cards.ts`, raras, custo 8, ícones existentes):
+  - **Coração de Sumaúma** (Defesa): +40 HP Máximo e cura 40 (escala por evolução/afinidade).
+  - **Olho de Gavião-Real** (Crítico): +8% chance crítica (teto 95%).
+  - **Espinhos da Vitória-Régia** (Elemental): +15% dano refletido como Veneno e +2 Veneno/s.
+- **1 nova relíquia de run** (`relics.ts` + `types.ts`): **Pena de Guará** (rara) — +10% de carga do Golpe Supremo por abate (`bonusUltPerKill += 10` via `applyRunRelicImmediate`).
+- Entram automaticamente nos pools do Altar e do Baú; sem switch central (apply por carta / relíquia imediata).
+- **Verificação**: 3 testes novos (HP/crit/carga) → suíte 17/17; `tsc`/`vite` limpos; regressão de balanceamento intacta.
+- Nota: novo Guardião/capítulo+chefe exige arte nova (spritesheet) → fica para a Fase 4 (arte AI validada); esta leva entrega profundidade sem risco de arte.

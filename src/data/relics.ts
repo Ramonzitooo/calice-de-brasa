@@ -181,6 +181,13 @@ export const RUN_RELICS: RunRelicDef[] = [
     imageUrl: './art/items/power-blood.png',
     rarity: 'epic',
   },
+  {
+    id: 'pena_guara',
+    name: 'Pena de Guará',
+    description: '+10% de carga do Golpe Supremo por abate.',
+    imageUrl: './art/items/item-sparkles.png',
+    rarity: 'rare',
+  },
 ];
 
 export function draftRunRelics(owned: RunRelicId[], count = 3): RunRelicDef[] {
@@ -207,6 +214,8 @@ export function applyRunRelicImmediate(stats: RunHeroStats, relicId: RunRelicId)
     next.chainLightning += 1;
   } else if (relicId === 'presa_morcego') {
     next.lifesteal += 0.08;
+  } else if (relicId === 'pena_guara') {
+    next.bonusUltPerKill += 10;
   }
   return next;
 }
