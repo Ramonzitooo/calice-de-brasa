@@ -788,43 +788,6 @@ export function MainMenu({
                     Modo
                   </h2>
                 </div>
-                <div className="flex items-center gap-1.5 border border-[#5c4328] bg-[#0b0e14]/92 px-2 py-1 text-[10px] font-mono-num">
-                  <span className="text-[#c7b396] uppercase">Seed:</span>
-                  {gameMode === 'daily' ? (
-                    <span className="font-bold text-amber-300">DIA-{dailyChallenge.dateKey}</span>
-                  ) : (
-                    <input
-                      type="text"
-                      value={runSeedCode}
-                      onChange={(e) => onChangeRunSeedCode(e.target.value.toUpperCase().slice(0, 16))}
-                      aria-label="Código da seed da expedição"
-                      className="w-28 bg-transparent font-bold text-amber-300 outline-none uppercase"
-                      placeholder="BRASA-12345"
-                    />
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleCopySeed}
-                    title="Copiar seed compartilhável"
-                    className="inline-flex items-center gap-1 border border-[#5c4328] bg-[#111622] px-1.5 py-0.5 text-[9px] font-bold text-slate-200 hover:border-amber-400 hover:text-amber-200 cursor-pointer"
-                  >
-                    {seedCopied ? <Check className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
-                    {seedCopied ? 'OK' : 'Copiar'}
-                  </button>
-                  {gameMode !== 'daily' && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sound.playUiClick();
-                        onRandomizeRunSeed();
-                      }}
-                      title="Gerar nova seed aleatória"
-                      className="inline-flex items-center border border-[#5c4328] bg-[#111622] p-0.5 text-amber-300 hover:border-amber-400 cursor-pointer"
-                    >
-                      <Dices className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {GAME_MODES.map((m) => {
@@ -868,6 +831,49 @@ export function MainMenu({
                   );
                 })}
               </div>
+              <details className="group border border-[#3d2d1d] bg-[#0b0e14]/60">
+                <summary className="cursor-pointer list-none px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#c7b396] hover:text-amber-300">
+                  <span className="mr-1 inline-block transition-transform group-open:rotate-90">▸</span>
+                  Seed da expedição (avançado)
+                </summary>
+                <div className="flex flex-wrap items-center gap-1.5 border-t border-[#3d2d1d] px-2 py-1.5 text-[10px] font-mono-num">
+                  <span className="text-[#c7b396] uppercase">Seed:</span>
+                  {gameMode === 'daily' ? (
+                    <span className="font-bold text-amber-300">DIA-{dailyChallenge.dateKey}</span>
+                  ) : (
+                    <input
+                      type="text"
+                      value={runSeedCode}
+                      onChange={(e) => onChangeRunSeedCode(e.target.value.toUpperCase().slice(0, 16))}
+                      aria-label="Código da seed da expedição"
+                      className="w-28 bg-transparent font-bold text-amber-300 outline-none uppercase"
+                      placeholder="BRASA-12345"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleCopySeed}
+                    title="Copiar seed compartilhável"
+                    className="inline-flex items-center gap-1 border border-[#5c4328] bg-[#111622] px-1.5 py-0.5 text-[9px] font-bold text-slate-200 hover:border-amber-400 hover:text-amber-200 cursor-pointer"
+                  >
+                    {seedCopied ? <Check className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
+                    {seedCopied ? 'OK' : 'Copiar'}
+                  </button>
+                  {gameMode !== 'daily' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sound.playUiClick();
+                        onRandomizeRunSeed();
+                      }}
+                      title="Gerar nova seed aleatória"
+                      className="inline-flex items-center border border-[#5c4328] bg-[#111622] p-0.5 text-amber-300 hover:border-amber-400 cursor-pointer"
+                    >
+                      <Dices className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </details>
             </section>
 
             {/* Haunted Regions 2×2 Illustrated Map (Campaign) */}
@@ -921,7 +927,7 @@ export function MainMenu({
                               : 'pixel-panel opacity-60 cursor-not-allowed'
                         } ${isTacticOpen ? 'ring-2 ring-amber-400/80' : ''}`}
                       >
-                        <div className="relative h-24 w-full overflow-hidden bg-[#0b0e14] border-b-2 border-[#4a3724]">
+                        <div className="relative h-20 w-full overflow-hidden bg-[#0b0e14] border-b-2 border-[#4a3724]">
                           <img
                             src={chapter.bgUrl}
                             alt={chapter.name}
@@ -1004,9 +1010,6 @@ export function MainMenu({
                                 ✦ Dica Tática
                               </button>
                             </div>
-                            <p className="mt-0.5 text-[11px] text-[#c7b396] leading-snug line-clamp-2">
-                              {chapter.subtitle}
-                            </p>
                           </div>
 
                           <div className="flex flex-wrap items-center justify-between gap-1.5 text-[9.5px]">
@@ -1028,19 +1031,6 @@ export function MainMenu({
                             <span className="font-mono-num font-bold text-amber-300">
                               {chapter.enemyScale}× • {chapter.goldScale}× Ouro
                             </span>
-                          </div>
-
-                          <div className="pt-1.5 border-t border-[#3d2d1d] flex items-center justify-between gap-2 text-[10px] font-mono-num">
-                            {!unlocked ? (
-                              <span className="font-semibold text-amber-300/90">
-                                Desbloqueia na Onda {chapter.unlockBestWave} ou Cap. {prevCap}
-                              </span>
-                            ) : (
-                              <span className="text-[#c7b396] truncate">
-                                Chefe:{' '}
-                                <strong className="text-[#fef3c7]">{chapter.bossName}</strong>
-                              </span>
-                            )}
                           </div>
                         </div>
                       </div>

@@ -315,3 +315,13 @@ Implementado em 2026-12-31. Conteúdo novo de build (Elemental/veneno), testáve
 
 - **`jiboia_venom` — Veneno da Jibóia** (`cards.ts`): carta **rara Elemental** (custo 8, ícone `venom`) que dá **+4 Veneno/s** (escalado por evolução/afinidade) e **+1 carga máxima de veneno** (teto 6). Aprofunda builds de veneno (Cuca/Iara/Vitória-Régia) e conta para a sinergia *Praga do Boitatá*. Entra automaticamente no pool do Altar (`UPGRADE_CARDS`) e aplica via `card.apply` — sem switch central.
 - **Verificação headless**: `applyUpgradeCardToStats` com a carta → `poisonDps 6→11` (afinidade Cuca +25% aplicada), `poisonMaxStacks 1→2`; batalha vencida com inimigo envenenado 2+ cargas. `tsc`/`vite` limpos, regressão 3/3.
+
+---
+
+## 23. Atualização v10.10 — Lobby Mais Limpo e Organizado (UI/UX)
+Implementado em 2026-12-31. Pedido do usuário: "lobby mais organizado e menos poluído".
+
+- **Cards de região compactos** (`MainMenu.tsx`): removidos o subtítulo (flavor) e a linha de rodapé chefe/desbloqueio de cada card — o chefe já aparece como retrato no header e o desbloqueio como badge. Cada card agora mostra só imagem + nome + `✦ Dica Tática` + matchup + escala. Altura da imagem `h-24→h-20`. Menos texto, grade mais respirável.
+- **Seed movida para painel avançado colapsável** (`<details>` "Seed da expedição (avançado)"), fechada por padrão — tira o controle técnico do cabeçalho de Modo sem perder a função (copiar/randomizar/editar seguem acessíveis ao expandir).
+- Hierarquia do lobby preservada: Guardião → Modo → (seed avançado) → Regiões → Ascensão → Juramentos/Contratos. Nenhuma funcionalidade removida (seleção de região, dica tática, locks, matchup, seed, ascensão, juramentos).
+- **Verificação**: `tsc`/`vite` limpos; lobby conferido no navegador (cards compactos, seed colapsável, demais seções intactas).
