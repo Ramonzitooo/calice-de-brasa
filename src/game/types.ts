@@ -263,7 +263,8 @@ export type RunRelicId =
   | 'espora_curupira'
   | 'escama_boiuna'
   | 'tambor_trovao'
-  | 'amuleto_paje';
+  | 'amuleto_paje'
+  | 'presa_morcego';
 
 export interface RunRelicDef {
   id: RunRelicId;

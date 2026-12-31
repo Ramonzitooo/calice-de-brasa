@@ -298,3 +298,12 @@ Implementado em 2026-12-31. Conteúdo novo (variety + sustain), além das trilha
 - **`iara_tide` — Maré de Iara** (`types.ts`, `data.ts`, `combat.ts`): cada abate restaura **4% do HP máximo** do Guardião (mín. 4, clamp no máximo), com texto flutuante `+N HP MARÉ` em turquesa. Entra na rotação de anomalias (`order` agora com 5), aparecendo em ondas pares/selecionadas da Campanha e a cada 3 ondas no Frenesi. Badge genérico da arena exibe nome/descrição/cor automaticamente.
 - **Balanceamento**: sustain modesto (~12–16% HP por onda com 3–4 abates) — ajuda sem quebrar a curva; suíte de regressão segue 3/3.
 - **Verificação headless**: `createBattleState(8, …, Cap.1)` → `anomaly.id === 'iara_tide'`; com herói buffado, onda vencida com 6 abates e **cura por abate observada**. `tsc`/`vite` limpos.
+
+---
+
+## 21. Atualização v10.8 — Nova Relíquia de Run: Presas do Morcego
+Implementado em 2026-12-31. Conteúdo novo de build (sustain), testável.
+
+- **`presa_morcego` — Presas do Morcego** (`types.ts`, `relics.ts`): relíquia **épica** que concede **+8% Roubo de Vida** permanente na expedição. Entra no pool do Baú dos Encantados (`draftRunRelics`) e o efeito é aplicado na aquisição via `applyRunRelicImmediate` (`lifesteal += 0.08`), reaproveitando a mecânica de roubo de vida já existente no `damageEnemy`. Ícone `power-blood.png`.
+- **Balanceamento**: 8% de lifesteal é sustain modesto e universal — combina com builds de dano contínuo sem quebrar a curva; suíte de regressão 3/3.
+- **Verificação headless**: `applyRunRelicImmediate(stats,'presa_morcego')` → `lifesteal 0.08`; batalha vencida com **cura por roubo de vida observada**. `tsc`/`vite` limpos.

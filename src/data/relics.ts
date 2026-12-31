@@ -174,6 +174,13 @@ export const RUN_RELICS: RunRelicDef[] = [
     imageUrl: './art/items/item-heart.png',
     rarity: 'rare',
   },
+  {
+    id: 'presa_morcego',
+    name: 'Presas do Morcego',
+    description: '+8% Roubo de Vida: cada golpe cura parte do dano causado.',
+    imageUrl: './art/items/power-blood.png',
+    rarity: 'epic',
+  },
 ];
 
 export function draftRunRelics(owned: RunRelicId[], count = 3): RunRelicDef[] {
@@ -198,6 +205,8 @@ export function applyRunRelicImmediate(stats: RunHeroStats, relicId: RunRelicId)
     next.armor += 3;
   } else if (relicId === 'tupa_totem') {
     next.chainLightning += 1;
+  } else if (relicId === 'presa_morcego') {
+    next.lifesteal += 0.08;
   }
   return next;
 }
