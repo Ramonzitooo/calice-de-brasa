@@ -1281,6 +1281,12 @@ export function MainMenu({
             )}
 
             {/* Ascensão: Chama da Brasa (0–V) */}
+            <details className="group border border-[#3d2d1d] bg-[#0b0e14]/60">
+              <summary className="cursor-pointer list-none px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#c7b396] hover:text-amber-300">
+                <span className="mr-1 inline-block transition-transform group-open:rotate-90">▸</span>
+                Juramentos, Contratos & Ascensão
+              </summary>
+              <div className="space-y-3 border-t border-[#3d2d1d] p-3">
             {gameMode !== 'daily' && onSelectAscension && (
               <PixelPanel variant="obsidian" className="px-3.5 py-2.5 space-y-2">
                 {(() => {
@@ -1505,6 +1511,8 @@ export function MainMenu({
                 </div>
               )}
             </PixelPanel>
+              </div>
+            </details>
           </div>
         </div>
       )}

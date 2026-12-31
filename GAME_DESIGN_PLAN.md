@@ -325,3 +325,12 @@ Implementado em 2026-12-31. Pedido do usuário: "lobby mais organizado e menos p
 - **Seed movida para painel avançado colapsável** (`<details>` "Seed da expedição (avançado)"), fechada por padrão — tira o controle técnico do cabeçalho de Modo sem perder a função (copiar/randomizar/editar seguem acessíveis ao expandir).
 - Hierarquia do lobby preservada: Guardião → Modo → (seed avançado) → Regiões → Ascensão → Juramentos/Contratos. Nenhuma funcionalidade removida (seleção de região, dica tática, locks, matchup, seed, ascensão, juramentos).
 - **Verificação**: `tsc`/`vite` limpos; lobby conferido no navegador (cards compactos, seed colapsável, demais seções intactas).
+
+---
+
+## 24. Atualização v10.11 — Gaveta Única de Progressão no Lobby
+Implementado em 2026-12-31. Continuação do pedido de lobby organizado/menos poluído.
+
+- **Ascensão (Chama da Brasa) + Juramentos + Contratos** agrupados numa única gaveta colapsável `<details>` ("Juramentos, Contratos & Ascensão"), fechada por padrão (`MainMenu.tsx`). Remove dois blocos verticais da dobra principal; o conteúdo completo (níveis de Chama, tabs Juramentos/Contratos, cards de juramento) segue intacto ao expandir.
+- Resultado: a dobra principal mostra só **Guardião → Modo → Regiões → CTA**; o secundário (seed, progressão/juramentos/contratos) fica em gavetas. Página visivelmente mais curta e respirável.
+- **Verificação**: `tsc`/`vite` limpos; no navegador a gaveta expande mostrando Ascensão + Juramentos/Contratos funcionais.
