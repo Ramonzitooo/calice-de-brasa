@@ -344,3 +344,12 @@ Implementado em 2026-12-31. Pedido: "melhore os sprites dos personagens".
   - **Rim-light aditivo sutil** (`drawCharacterGlow`): um gradiente radial na cor de acento do Guardião/inimigo atrás do sprite, destacando-o do fundo escuro sem ficar espalhafatoso (alpha 0.10 herói / 0.08 inimigo).
   - **Respiração no idle**: bob vertical sutil também quando o sheet está presente (0.9px herói / 0.7px inimigo), dando vida aos personagens parados.
 - **Verificação**: `tsc`/`vite` limpos; batalha conferida no navegador — personagens mais destacados, sem erros de console/rede e sem quebrar animação/pivô.
+
+---
+
+## 26. Atualização v10.13 — Animação de Sprites Mais Fluida
+Implementado em 2026-12-31. Pedido: "animação mais fluida nos sprites".
+
+- **Cross-fade de frames no idle** (`drawSpriteSheetFrame`, param `blend`): o índice de frame passa a ser fracionário no idle e a troca entre poses é interpolada por alpha **só no último terço do intervalo** de cada frame — a pose fica crisp na maior parte do tempo e a transição suaviza sem "fantasma" persistente. Ataque/defesa/morte seguem com frames discretos (impacto crisp).
+- **FPS de linha maiores** (`SPRITE_ROW_FPS`): idle `10→14`, walk `12→16`, defend `10→14` — ciclos mais rápidos/suaves. `attack 14` e `hitDeath 10` intactos, então o timing de combate (`ATTACK_ANIM_DURATION`) não muda.
+- **Verificação**: `tsc`/`vite` limpos; regressão de balanceamento 3/3 (timing intacto); batalha no navegador com sprites crisp, sem ghosting nem erros.

@@ -29,10 +29,10 @@ export interface SpriteSheetSpec {
 }
 
 export const SPRITE_ROW_FPS = {
-  idle: 10,
-  walk: 12,
+  idle: 14,
+  walk: 16,
   attack: 14,
-  defend: 10,
+  defend: 14,
   hitDeath: 10,
 } as const;
 
@@ -987,7 +987,8 @@ export function drawSpriteSheetFrame(
   flash = false,
   alpha = 1,
   centered = false,
-  preloadedImg?: HTMLImageElement | null
+  preloadedImg?: HTMLImageElement | null,
+  blend = false
 ): boolean {
   const atlasEntry = SPRITE_ATLAS[spec.url];
   let img: HTMLImageElement | null;
@@ -1024,17 +1025,32 @@ export function drawSpriteSheetFrame(
   if (flash) {
     ctx.filter = 'brightness(2.25) contrast(1.15)';
   }
-  ctx.drawImage(
-    img,
-    ox + safeCol * cellW,
-    oy + safeRow * cellH,
-    cellW,
-    cellH,
-    Math.round(drawX),
-    Math.round(drawY),
-    Math.round(drawW),
-    Math.round(drawH)
-  );
+  const baseAlpha = ctx.globalAlpha;
+  const frac = col - Math.floor(col);
+  // Cross-fade só no último terço do intervalo de cada frame: mantém a pose
+  // crisp na maior parte do tempo e suaviza a troca sem "fantasma" persistente.
+  const t = blend && frac > 0 ? Math.max(0, (frac - 0.66) / 0.34) : 0;
+  const drawCell = (c: number, a: number) => {
+    if (a <= 0) return;
+    ctx.globalAlpha = baseAlpha * a;
+    ctx.drawImage(
+      img,
+      ox + c * cellW,
+      oy + safeRow * cellH,
+      cellW,
+      cellH,
+      Math.round(drawX),
+      Math.round(drawY),
+      Math.round(drawW),
+      Math.round(drawH)
+    );
+  };
+  if (t > 0) {
+    drawCell(safeCol, 1 - t);
+    drawCell((safeCol + 1) % spec.cols, t);
+  } else {
+    drawCell(safeCol, 1);
+  }
   if (flash) {
     ctx.filter = 'none';
   }
@@ -1424,7 +1440,7 @@ export function drawStylizedHero(
   let drewSheet = false;
   if (hasSheet) {
     let row = 0;
-    let col = Math.floor(Math.max(0, time) * SPRITE_ROW_FPS.idle) % 6;
+    let col = (Math.max(0, time) * SPRITE_ROW_FPS.idle) % 6;
     if (isDead) {
       row = 4;
       col = 3 + Math.min(2, Math.floor(Math.max(0, deathAnimTime) * 5));
@@ -1459,7 +1475,8 @@ export function drawStylizedHero(
       hitFlash > 0,
       1,
       false,
-      sheetImg
+      sheetImg,
+      row === 0
     );
   }
 
@@ -1692,7 +1709,7 @@ export function drawStylizedEnemy(
 
   if (hasSheet) {
     let row = 0;
-    let col = Math.floor(Math.max(0, time * SPRITE_ROW_FPS.idle + enemy.id)) % 6;
+    let col = (Math.max(0, time * SPRITE_ROW_FPS.idle + enemy.id)) % 6;
 
     if (enemy.attackLungeTimer > 0) {
       row = 2;
@@ -1758,7 +1775,8 @@ export function drawStylizedEnemy(
         flash,
         1,
         false,
-        sheetImg
+        sheetImg,
+        row === 0
       );
     }
   }
