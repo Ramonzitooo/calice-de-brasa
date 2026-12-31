@@ -89,6 +89,22 @@ export const BASE_UPGRADE_CARDS: UpgradeCard[] = [
     apply: (s, _lvl, evo) => ({ ...s, atk: s.atk + Math.round(8 * evo.scaleMultiplier) }),
   },
   {
+    id: 'jiboia_venom',
+    name: 'Veneno da Jibóia',
+    description: '+4 de Veneno por segundo e +1 carga máxima de veneno nos alvos.',
+    getDescription: (_lvl, evo) =>
+      `+${Math.round(4 * evo.scaleMultiplier)} de Veneno/s e +1 carga máxima de veneno nos alvos.`,
+    rarity: 'rare',
+    category: 'Elemental',
+    cost: 8,
+    icon: 'venom',
+    apply: (s, _lvl, evo) => ({
+      ...s,
+      poisonDps: s.poisonDps + Math.round(4 * evo.scaleMultiplier),
+      poisonMaxStacks: Math.min(6, (s.poisonMaxStacks ?? 1) + 1),
+    }),
+  },
+  {
     id: 'rapid_tempo',
     name: 'Bote da Sucuri',
     description: 'Ataca mais rápido (+chance de Golpe Extra no turno e +4% carga Suprema/abate).',

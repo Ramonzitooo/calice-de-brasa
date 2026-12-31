@@ -307,3 +307,11 @@ Implementado em 2026-12-31. Conteúdo novo de build (sustain), testável.
 - **`presa_morcego` — Presas do Morcego** (`types.ts`, `relics.ts`): relíquia **épica** que concede **+8% Roubo de Vida** permanente na expedição. Entra no pool do Baú dos Encantados (`draftRunRelics`) e o efeito é aplicado na aquisição via `applyRunRelicImmediate` (`lifesteal += 0.08`), reaproveitando a mecânica de roubo de vida já existente no `damageEnemy`. Ícone `power-blood.png`.
 - **Balanceamento**: 8% de lifesteal é sustain modesto e universal — combina com builds de dano contínuo sem quebrar a curva; suíte de regressão 3/3.
 - **Verificação headless**: `applyRunRelicImmediate(stats,'presa_morcego')` → `lifesteal 0.08`; batalha vencida com **cura por roubo de vida observada**. `tsc`/`vite` limpos.
+
+---
+
+## 22. Atualização v10.9 — Nova Carta de Altar: Veneno da Jibóia
+Implementado em 2026-12-31. Conteúdo novo de build (Elemental/veneno), testável.
+
+- **`jiboia_venom` — Veneno da Jibóia** (`cards.ts`): carta **rara Elemental** (custo 8, ícone `venom`) que dá **+4 Veneno/s** (escalado por evolução/afinidade) e **+1 carga máxima de veneno** (teto 6). Aprofunda builds de veneno (Cuca/Iara/Vitória-Régia) e conta para a sinergia *Praga do Boitatá*. Entra automaticamente no pool do Altar (`UPGRADE_CARDS`) e aplica via `card.apply` — sem switch central.
+- **Verificação headless**: `applyUpgradeCardToStats` com a carta → `poisonDps 6→11` (afinidade Cuca +25% aplicada), `poisonMaxStacks 1→2`; batalha vencida com inimigo envenenado 2+ cargas. `tsc`/`vite` limpos, regressão 3/3.
