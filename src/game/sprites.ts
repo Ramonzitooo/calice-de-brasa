@@ -9,6 +9,7 @@ import type {
   ProjectileBehavior,
   VfxStripKey,
 } from './types';
+import { HEROES } from '../data/heroes';
 
 export type { VfxStripKey };
 
@@ -1306,6 +1307,30 @@ function getHeroAnchorX(heroId: HeroId, clip: HeroClipName): number {
   return 0.5;
 }
 
+/**
+ * Brilho aditivo sutil atrás do personagem para destacá-lo do fundo (rim-light).
+ * Barato: um único gradiente radial por personagem/frame.
+ */
+function drawCharacterGlow(
+  ctx: CanvasRenderingContext2D,
+  color: string,
+  radius: number,
+  alpha: number
+): void {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = alpha;
+  const cy = -radius * 0.5;
+  const g = ctx.createRadialGradient(0, cy, 1, 0, cy, radius);
+  g.addColorStop(0, color);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, cy, radius, radius * 0.82, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
 export function drawStylizedHero(
   ctx: CanvasRenderingContext2D,
   heroId: HeroId,
@@ -1341,8 +1366,8 @@ export function drawStylizedHero(
   const sheetImg = getSheetImage(sheetSpec.url);
   const hasSheet = sheetImg !== null;
   const bob =
-    !hasSheet && (clip === 'idle' || clip === 'guard')
-      ? Math.sin(time * 4.2) * 1.6 * scale
+    clip === 'idle' || clip === 'guard'
+      ? Math.sin(time * 4.2) * (hasSheet ? 0.9 : 1.6) * scale
       : 0;
   const lungeOffset =
     clip === 'special' ? 6 * scale : clip === 'attack' || attackAnimTimer > 0 ? lunge * 12 * scale : 0;
@@ -1393,6 +1418,8 @@ export function drawStylizedHero(
 
   // Unified shield ring is rendered by BattleCanvas.tsx so there is no double-stroking.
   void colorblindMode;
+
+  if (hasSheet) drawCharacterGlow(ctx, HEROES[heroId].accentColor, 46, 0.1);
 
   let drewSheet = false;
   if (hasSheet) {
@@ -1610,8 +1637,8 @@ export function drawStylizedEnemy(
   const sheetImg = getSheetImage(sheetSpec.url);
   const hasSheet = sheetImg !== null;
   const bob =
-    !hasSheet && !isWalking && enemy.attackLungeTimer <= 0
-      ? Math.sin(time * 4.6 + enemy.id) * 1.4
+    !isWalking && enemy.attackLungeTimer <= 0 && !isTelegraphing
+      ? Math.sin(time * 4.6 + enemy.id) * (hasSheet ? 0.7 : 1.4)
       : 0;
   const cx = enemy.x + lunge;
   const cy = enemy.y + bob;
@@ -1657,6 +1684,8 @@ export function drawStylizedEnemy(
     ctx.ellipse(0, groundLocalY + 1, enemy.radius * 1.35, 11, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  if (hasSheet) drawCharacterGlow(ctx, enemy.accentColor, enemy.radius * 1.7, 0.08);
 
   let spriteTopY = -enemy.radius;
   let drewSheet = false;

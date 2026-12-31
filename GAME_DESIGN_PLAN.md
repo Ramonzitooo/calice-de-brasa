@@ -334,3 +334,13 @@ Implementado em 2026-12-31. Continuação do pedido de lobby organizado/menos po
 - **Ascensão (Chama da Brasa) + Juramentos + Contratos** agrupados numa única gaveta colapsável `<details>` ("Juramentos, Contratos & Ascensão"), fechada por padrão (`MainMenu.tsx`). Remove dois blocos verticais da dobra principal; o conteúdo completo (níveis de Chama, tabs Juramentos/Contratos, cards de juramento) segue intacto ao expandir.
 - Resultado: a dobra principal mostra só **Guardião → Modo → Regiões → CTA**; o secundário (seed, progressão/juramentos/contratos) fica em gavetas. Página visivelmente mais curta e respirável.
 - **Verificação**: `tsc`/`vite` limpos; no navegador a gaveta expande mostrando Ascensão + Juramentos/Contratos funcionais.
+
+---
+
+## 25. Atualização v10.12 — Apresentação dos Sprites de Personagem (rim-light + respiração)
+Implementado em 2026-12-31. Pedido: "melhore os sprites dos personagens".
+
+- Os spritesheets de batalha já são pixel-art HD consistente (6×5 frames, fundo transparente); regenerá-los com IA arriscaria quebrar a consistência da animação. Em vez disso, a melhoria foi na **apresentação** (`sprites.ts`), segura e reversível:
+  - **Rim-light aditivo sutil** (`drawCharacterGlow`): um gradiente radial na cor de acento do Guardião/inimigo atrás do sprite, destacando-o do fundo escuro sem ficar espalhafatoso (alpha 0.10 herói / 0.08 inimigo).
+  - **Respiração no idle**: bob vertical sutil também quando o sheet está presente (0.9px herói / 0.7px inimigo), dando vida aos personagens parados.
+- **Verificação**: `tsc`/`vite` limpos; batalha conferida no navegador — personagens mais destacados, sem erros de console/rede e sem quebrar animação/pivô.
