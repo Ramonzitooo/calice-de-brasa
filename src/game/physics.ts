@@ -257,6 +257,19 @@ export function createCupBoard(
     }
   }
 
+  // Pino de Divisão: ao tocar, libera uma esfera extra. A posição varia por onda
+  // (e por capítulo), então cada tabuleiro do Cálice tem uma surpresa diferente.
+  const splitCandidates = pegs.filter((p) => p.kind === 'normal');
+  if (splitCandidates.length > 0) {
+    const splitIdx = (wave * 7 + chapterId * 3) % splitCandidates.length;
+    splitCandidates[splitIdx].kind = 'split';
+  }
+
+  // Ondas ímpares espelham o layout horizontalmente para variar o tabuleiro.
+  if (wave % 2 === 1) {
+    for (const p of pegs) p.x = BOARD_WIDTH - p.x;
+  }
+
   const gates: MultiplierGate[] = [];
   const movingEnabled = wave >= 3;
   const speedBase = Math.min(132, 60 + wave * 6);
@@ -1122,6 +1135,24 @@ export function stepCupBoard(state: CupBoardState, dt: number): void {
               } else {
                 sound.playPegHit(1.35);
               }
+            } else if (peg.kind === 'split' && peg.specialCooldown <= 0) {
+              peg.specialCooldown = 0.6;
+              spawnBall(
+                state,
+                peg.x + (Math.random() - 0.5) * 12,
+                peg.y - 8,
+                -ball.vx * 0.6,
+                -150,
+                1,
+                ball.triggeredGateIds,
+                undefined,
+                removedIds
+              );
+              addBurst(state, peg.x, peg.y, '#22d3ee', 10);
+              addFloatingText(state, peg.x, peg.y - 16, 'DIVISÃO +1!', '#22d3ee', 1.05);
+              addFeverCharge(state, 10, peg.x, peg.y);
+              advanceCupBounty(state, 'hit_special_pegs', peg.x, peg.y);
+              sound.playGateMultiply();
             } else {
               sound.playPegHit(0.85 + (peg.y / BOARD_HEIGHT) * 0.65);
             }

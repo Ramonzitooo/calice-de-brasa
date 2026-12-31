@@ -48,6 +48,8 @@ interface PixelSprites {
   goldPegGlow: HTMLCanvasElement;
   emberPegIdle: HTMLCanvasElement;
   emberPegGlow: HTMLCanvasElement;
+  splitPegIdle: HTMLCanvasElement;
+  splitPegGlow: HTMLCanvasElement;
   bumperIdle: HTMLCanvasElement;
   bumperGlow: HTMLCanvasElement;
   ball1: HTMLCanvasElement;
@@ -337,6 +339,26 @@ function getPixelSprites(): PixelSprites | null {
     W: '#ffffff',
   });
 
+  const splitPegIdle = buildSpriteFromGrid(PEG_GRID, {
+    o: '#032a33',
+    d: '#0e7490',
+    b: '#0891b2',
+    h: '#06b6d4',
+    g: '#22d3ee',
+    G: '#a5f3fc',
+    W: '#ffffff',
+  });
+
+  const splitPegGlow = buildSpriteFromGrid(PEG_GRID, {
+    o: '#0e7490',
+    d: '#0891b2',
+    b: '#06b6d4',
+    h: '#22d3ee',
+    g: '#67e8f9',
+    G: '#cffafe',
+    W: '#ffffff',
+  });
+
   const bumperIdle = buildSpriteFromGrid(BUMPER_GRID, {
     o: '#1a060b',
     d: '#4c0519',
@@ -449,6 +471,8 @@ function getPixelSprites(): PixelSprites | null {
     goldPegGlow,
     emberPegIdle,
     emberPegGlow,
+    splitPegIdle,
+    splitPegGlow,
     bumperIdle,
     bumperGlow,
     ball1,
@@ -1140,6 +1164,29 @@ export function CupDropCanvas({
             ctx.fillText('▲', Math.round(peg.x) + 1, Math.round(peg.y) - 9);
             ctx.fillStyle = '#fed7aa';
             ctx.fillText('▲', Math.round(peg.x), Math.round(peg.y) - 10);
+          }
+        } else if (peg.kind === 'split') {
+          const glowBoost = peg.glowTimer > 0 ? 3 : Math.round(Math.sin(now * 0.01) * 1.2);
+          ctx.strokeStyle =
+            peg.glowTimer > 0 ? 'rgba(207, 250, 254, 0.95)' : 'rgba(34, 211, 238, 0.65)';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(peg.x, peg.y, peg.radius + 4 + glowBoost, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (activeSprites) {
+            const sSprite =
+              peg.glowTimer > 0 ? activeSprites.splitPegGlow : activeSprites.splitPegIdle;
+            const size = 16;
+            ctx.drawImage(sSprite, Math.round(peg.x - size / 2), Math.round(peg.y - size / 2), size, size);
+          }
+          if (cbRef.current) {
+            ctx.font = '900 9px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#090d14';
+            ctx.fillText('✚', Math.round(peg.x) + 1, Math.round(peg.y) - 9);
+            ctx.fillStyle = '#a5f3fc';
+            ctx.fillText('✚', Math.round(peg.x), Math.round(peg.y) - 10);
           }
         } else {
           if (peg.glowTimer > 0) {

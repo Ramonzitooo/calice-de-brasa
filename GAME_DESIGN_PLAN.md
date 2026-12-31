@@ -353,3 +353,13 @@ Implementado em 2026-12-31. Pedido: "animação mais fluida nos sprites".
 - **Cross-fade de frames no idle** (`drawSpriteSheetFrame`, param `blend`): o índice de frame passa a ser fracionário no idle e a troca entre poses é interpolada por alpha **só no último terço do intervalo** de cada frame — a pose fica crisp na maior parte do tempo e a transição suaviza sem "fantasma" persistente. Ataque/defesa/morte seguem com frames discretos (impacto crisp).
 - **FPS de linha maiores** (`SPRITE_ROW_FPS`): idle `10→14`, walk `12→16`, defend `10→14` — ciclos mais rápidos/suaves. `attack 14` e `hitDeath 10` intactos, então o timing de combate (`ATTACK_ANIM_DURATION`) não muda.
 - **Verificação**: `tsc`/`vite` limpos; regressão de balanceamento 3/3 (timing intacto); batalha no navegador com sprites crisp, sem ghosting nem erros.
+
+---
+
+## 27. Atualização v10.14 — Mais Variações no Cálice Marajoara
+Implementado em 2026-12-31. Pedido: "a parte do cálice precisa de mais variações".
+
+- **Pino de Divisão (`split`)** — novo tipo de pino (ciano) que, ao ser tocado, **libera uma esfera extra** (`spawnBall`), com Febre +10, burst e texto `DIVISÃO +1!`, e conta para a bounty `hit_special_pegs`. Cooldown 0.6s evita spam. Sprite próprio (`splitPegIdle/Glow`, paleta ciano) + ramo de desenho com anel e símbolo `✚`.
+- **Posição varia por onda**: exactly 1 pino `split` por tabuleiro, escolhido por `(wave*7 + chapterId*3) % candidatos` — cada onda/capítulo tem a surpresa num lugar diferente.
+- **Layout espelhado em ondas ímpares**: o grid de pinos é espelhado horizontalmente (`x = BOARD_WIDTH - x`), então o tabuleiro alterna de lado a cada onda, dobrando a variedade de layouts sem arte nova.
+- **Verificação headless**: `createCupBoard` ondas 1/2/3 → 1 pino `split` cada, em posições distintas; `tsc`/`vite` limpos; regressão 3/3; tabule conferido no navegador (pino ciano visível, layout espelhado, portais/baldes intactos, sem erros).

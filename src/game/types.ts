@@ -643,7 +643,7 @@ export type BossSpecialKind =
   | 'tidal_coil'
   | 'spectral_hunt';
 
-export type PegKind = 'normal' | 'bumper' | 'gold' | 'ember';
+export type PegKind = 'normal' | 'bumper' | 'gold' | 'ember' | 'split';
 
 export interface WavePreviewEntry {
   kind: EnemyKind;
