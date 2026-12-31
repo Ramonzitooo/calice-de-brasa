@@ -222,7 +222,8 @@ export type WaveAnomalyId =
   | 'ember_rain'
   | 'gold_fog'
   | 'chalice_frenzy'
-  | 'golden_spirit';
+  | 'golden_spirit'
+  | 'iara_tide';
 
 export interface WaveAnomalyDef {
   id: WaveAnomalyId;

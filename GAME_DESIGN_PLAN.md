@@ -289,3 +289,12 @@ Implementado em 2026-12-31. Terceira leva do plano de melhorias.
 - **zustand no meta-jogo** (`src/game/metaStore.ts`): o `MetaSave` (progressão) e o `GameSettings` saem dos `useState` do `App.tsx` para um store `useMetaStore`. Cada ação (`updateSave`, `replaceSave`, `updateSettings`, `toggleAutoTurn`, `toggleMute`, `toggleSpeed`) **centraliza a persistência** em `localStorage` — os componentes não chamam mais `saveMetaSave`/`saveSettings` manualmente. O efeito de `settings` no `App.tsx` passou a só aplicar áudio/escala de UI (a gravação é do store). Leituras de `save`/`settings` mantêm os mesmos nomes via seletores, então o resto do componente não mudou.
 - **Segurança (Dependabot)**: `vitest` `3.2.4 → 4.1.12` elimina os 2 alertas **críticos** (tinypool RCE) e os de path traversal do `@vitest/mocker`/vitest — todos dev-only (não afetam o `dist` estático). Restam 5 alertas medium/low de `glob`/`minimatch` (transitivos de tooling de build/teste, sem risco no jogo publicado).
 - **Verificação**: `tsc`/`vite` limpos, `vitest` 3/3; no navegador o menu carrega o save do store, o toggle de áudio persiste via store e a batalha roda sem erros de console/rede.
+
+---
+
+## 20. Atualização v10.7 — Nova Anomalia de Onda: Maré de Iara
+Implementado em 2026-12-31. Conteúdo novo (variety + sustain), além das trilhas de infra.
+
+- **`iara_tide` — Maré de Iara** (`types.ts`, `data.ts`, `combat.ts`): cada abate restaura **4% do HP máximo** do Guardião (mín. 4, clamp no máximo), com texto flutuante `+N HP MARÉ` em turquesa. Entra na rotação de anomalias (`order` agora com 5), aparecendo em ondas pares/selecionadas da Campanha e a cada 3 ondas no Frenesi. Badge genérico da arena exibe nome/descrição/cor automaticamente.
+- **Balanceamento**: sustain modesto (~12–16% HP por onda com 3–4 abates) — ajuda sem quebrar a curva; suíte de regressão segue 3/3.
+- **Verificação headless**: `createBattleState(8, …, Cap.1)` → `anomaly.id === 'iara_tide'`; com herói buffado, onda vencida com 6 abates e **cura por abate observada**. `tsc`/`vite` limpos.

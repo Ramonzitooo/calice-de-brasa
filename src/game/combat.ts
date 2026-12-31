@@ -1866,6 +1866,22 @@ function resolveDeadEnemies(state: BattleState): void {
       state.telemetry.goldenSpiritsSlain = (state.telemetry.goldenSpiritsSlain ?? 0) + 1;
     }
 
+    if (state.anomaly?.id === 'iara_tide' && state.heroStats.hp > 0) {
+      const tideHeal = Math.max(4, Math.round(state.heroStats.maxHp * 0.04));
+      const before = state.heroStats.hp;
+      state.heroStats.hp = Math.min(state.heroStats.maxHp, state.heroStats.hp + tideHeal);
+      if (state.heroStats.hp > before) {
+        addFloatingText(
+          state,
+          state.heroX,
+          GROUND_Y - 104,
+          `+${state.heroStats.hp - before} HP MARÉ`,
+          '#2dd4bf',
+          0.95
+        );
+      }
+    }
+
     const goldAnomalyMult = state.anomaly?.id === 'gold_fog' ? 1.4 : 1;
     const tupaCorruptGoldBonus =
       state.heroStats.heroId === 'tupa_guara' &&

@@ -248,6 +248,12 @@ export const WAVE_ANOMALIES: Record<WaveAnomalyId, WaveAnomalyDef> = {
     description: 'Um Saci veloz surge na onda: abata-o para +35 Ouro e +4 Esferas!',
     badgeColor: '#fde047',
   },
+  iara_tide: {
+    id: 'iara_tide',
+    name: 'Maré de Iara',
+    description: 'Cada abate restaura 4% do HP máximo do Guardião.',
+    badgeColor: '#2dd4bf',
+  },
 };
 
 export function getWaveAnomaly(
@@ -257,7 +263,7 @@ export function getWaveAnomaly(
   seedOffset = 0
 ): WaveAnomalyDef | null {
   if (wave <= 1 || mode === 'boss_rush') return null;
-  const order: WaveAnomalyId[] = ['ember_rain', 'gold_fog', 'chalice_frenzy', 'golden_spirit'];
+  const order: WaveAnomalyId[] = ['ember_rain', 'gold_fog', 'chalice_frenzy', 'golden_spirit', 'iara_tide'];
   if (mode === 'abyss_frenzy') {
     const bucket = Math.floor((wave - 2) / 3);
     const id = order[(bucket + chapterId + Math.abs(seedOffset)) % order.length];
