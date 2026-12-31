@@ -564,7 +564,7 @@ export const TRAIL_MODIFIERS: Record<TrailModifierId, TrailModifierDef> = {
     name: 'Clareira Segura',
     subtitle: 'Rota Serena',
     riskDesc: 'Inimigos em força padrão',
-    rewardDesc: 'Cura +15% HP Máx. ao iniciar a onda',
+    rewardDesc: 'Cura +22% HP Máx. ao iniciar a onda',
     isRisk: false,
     badgeColor: '#34d399',
   },
@@ -1218,9 +1218,9 @@ export function createInitialRunStats(
     moveTiles: def.baseMoveTiles,
     attackRangeTiles: def.baseRangeTiles,
     hitsPerTurn: def.baseHitsPerTurn,
-    lifesteal: 0,
+    lifesteal: heroId === 'mula_sem_cabeca' ? 0.08 : heroId === 'boto_cor_de_rosa' ? 0.08 : 0,
     chainLightning: heroId === 'tupa_guara' ? 1 : 0,
-    poisonDps: heroId === 'cuca' ? 4 : heroId === 'iara' ? 6 : heroId === 'vitoria_regia' ? 5 : 0,
+    poisonDps: heroId === 'cuca' ? 6 : heroId === 'iara' ? 6 : heroId === 'vitoria_regia' ? 7 : 0,
     splashRadius: def.baseSplashRadius,
     bonusBallsPerKill: def.baseBonusBallsPerKill,
     bonusUltPerKill: 0,
@@ -1241,10 +1241,10 @@ export function createInitialRunStats(
     acquiredSkills: {},
     oaths: [...oaths],
     dodgeCooldown: 2.4,
-    thornsRatio: heroId === 'vitoria_regia' ? 0.3 : 0,
+    thornsRatio: heroId === 'vitoria_regia' ? 0.38 : 0,
     shieldToAtkRatio: 0,
     critPierce: false,
-    fireTrailDps: heroId === 'mula_sem_cabeca' ? 8 : 0,
+    fireTrailDps: heroId === 'mula_sem_cabeca' ? 10 : 0,
     autoEvadeCooldown: 0,
     poisonSlow: 0,
     poisonMaxStacks: 1,
@@ -1909,12 +1909,13 @@ export function getWaveReinforcements(
 }
 
 /**
- * Crescimento da vida dos inimigos por onda dentro do capítulo (v10.2). Cada
+ * Crescimento da vida dos inimigos por onda dentro do capítulo (v10.3). Cada
  * turno de batalha custa cerca de 3,5 s de animação: a 22% por onda a vida na
- * onda 10 ficava 6× a base e as lutas passavam de 40 turnos. A 18% a curva
- * continua (4,4× na onda 10) com lutas mais curtas. O ATQ inimigo não muda.
+ * onda 10 ficava 6× a base e as lutas passavam de 40 turnos. A 16% a curva
+ * continua (3,8× na onda 10) com lutas mais curtas e capítulos finais menos
+ * proibitivos sem equipamento. O ATQ inimigo não muda.
  */
-const ENEMY_HP_GROWTH_PER_WAVE = 1.18;
+const ENEMY_HP_GROWTH_PER_WAVE = 1.16;
 
 export function createSummonedEnemy(
   kind: Exclude<EnemyKind, 'boss'>,
@@ -1943,7 +1944,7 @@ export function createSummonedEnemy(
       : 0;
   const atk = Math.round(
     tpl.baseAtk *
-      (1 + (wave - 1) * 0.16) *
+      (1 + (wave - 1) * 0.13) *
       (0.72 + chapter.enemyScale * 0.28) *
       director.atkScale *
       bloodMoonAtk
@@ -2059,7 +2060,7 @@ export function generateWaveEnemies(
     );
     const atk = Math.round(
       tpl.baseAtk *
-        (1 + (wave - 1) * 0.16) *
+        (1 + (wave - 1) * 0.13) *
         (0.72 + chapter.enemyScale * 0.28) *
         directorAtkScale *
         bloodMoonAtk *

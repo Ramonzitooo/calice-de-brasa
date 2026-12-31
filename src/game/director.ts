@@ -165,12 +165,12 @@ export function evaluateWaveDirector(
   const hpScale =
     delta < 1
       ? clamp(0.85 + ((delta - 0.55) / 0.45) * 0.15, 0.85, 1.0)
-      : clamp(1.0 + (delta - 1.0) * 0.92, 1.0, 3.6);
+      : clamp(1.0 + (delta - 1.0) * 0.92, 1.0, 2.6);
 
   const atkScale =
     delta < 1
       ? clamp(0.85 + ((delta - 0.55) / 0.45) * 0.15, 0.85, 1.0)
-      : clamp(1.0 + (delta - 1.0) * 0.55, 1.0, 2.35);
+      : clamp(1.0 + (delta - 1.0) * 0.55, 1.0, 1.8);
 
   const speedScale =
     delta < 1

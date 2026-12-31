@@ -218,3 +218,43 @@ Implementado em 2026-12-19 a 2026-12-25.
 ### Pontos em aberto
 - Tupã-Guará e Lobisomem seguem acima dos outros Guardiões (não foram mexidos de propósito).
 - Capítulos 2 a 5 não foram reequilibrados: com equipamento base a média é de 5,1 / 3,1 ondas — a progressão de meta é que fecha a conta.
+
+---
+
+## 16. Atualização v10.3 — Reequilíbrio de Capítulos & Paridade de Guardiões
+Implementado em 2026-12-31. Fecha os dois pontos em aberto da v10.2 com medição no motor real.
+
+### Método de medição
+Motor compilado headless (`tsc` → CommonJS) e simulado com o piloto automático (`stepBattleState` + `autoTurn`), seed determinística (mulberry32). Dois protocolos, ambos com `+3 ATQ` por onda vencida, sem cartas de Altar, trilha padrão *Clareira Segura* e Diretor com memória entre ondas:
+- **Sem meta**: equipamento 0/0/0/0, Maestria 1 (3 seeds por Guardião × capítulo).
+- **Meta intermediária**: Tacape 5 / Couro 5 / Muiraquitã 3 / Cálice 3 (2 seeds).
+
+### Curva de capítulos (`chapters.ts`, `data.ts`, `director.ts`)
+- `enemyScale`: C2 `1.55→1.3`, C3 `2.25→1.6`, C4 `3.15→1.95`, C5 `4.15→2.4` (C1 intacto). `goldScale` preservado — a recompensa por avançar continua alta.
+- Crescimento de vida por onda `ENEMY_HP_GROWTH_PER_WAVE`: `1.18→1.16` (3,8× na onda 10, lutas mais curtas).
+- Crescimento de ATQ inimigo por onda: `0.16→0.13`.
+- Tetos do Diretor: `hpScale 3.6→2.6`, `atkScale 2.35→1.8` — jogar bem deixa de ser punido com até 3,6× de vida.
+- *Clareira Segura* (trilha padrão): cura entre ondas `15%→22%` do HP máximo.
+
+### Paridade de Guardiões (`heroes.ts`, `data.ts`, `combat.ts`)
+- **Lobisomem** (freio): bônus lunar de ATK `+45%→+30%`, Roubo de Vida passivo `18%→8%` (corrompido `28%→14%`), ATQ base `13→12`. Continua forte, mas não cura até a vida cheia a cada onda.
+- **Tupã-Guará** (freio leve): Fúria do Redemoinho `35%→20%` de cadência (intervalo `×0.65→×0.8`).
+- **Vitória-Régia**: ATQ `17→20`, Crít `12%→16%`, HP `176→186`, Veneno `5→7/s`, reflexo de espinhos `30%→38%`.
+- **Mula-sem-Cabeça**: ATQ `17→22`, HP `168→176`, Galope `+18%→+22%/casa`, rastro de fogo `8→10/s`, **+8% Roubo de Vida** (o fogo-fátuo drena vida).
+- **Boto-Cor-de-Rosa**: ATQ `18→21`, HP `146→156`, Crít Mult `2.05→2.2`, **Onda dupla** (`multiStrike 2`), encanto agora em **todo golpe** (antes só crítico) e mais forte (`-20%→-35%` de dano), **+8% Roubo de Vida**.
+- **Curupira**: ATQ `16→17`, HP `142→162`, respingo de brasa `0→24px`.
+- **Cuca**: HP `155→165`, Veneno `4→6/s`.
+
+### Medição (média de ondas vencidas)
+Sem meta, Capítulo 1 — antes → depois:
+- Média geral `4.37→5.73`; impasses `0`; turnos/onda `14→11.9`.
+- Vitória-Régia `1.0→5.33`, Mula `2.67→6.0`, Boto `2.0→4.0` (os três mais fracos subiram).
+- Lobisomem `9.0→6.33` (o mais forte foi freado); Tupã `7.0` (topo, mas contido).
+- Dispersão entre Guardiões no C1 caiu de ~8 ondas para ~3.
+
+Com meta intermediária (5/5/3/3), médias por capítulo: C1 `9.7`, C2 `8.3`, C3 `7.45`, C4 `6.6`, C5 `6.75` — os capítulos 2–5 deixam de ser parede de 1 onda e fecham a conta com progresso, sem impasses. Boto passa a `10/9.5/9.5/9/9`; Vitória `10/8/7/7/7`; Mula `10/6/7.5/5/4.5`.
+
+### Notas
+- Tupã-Guará e Lobisomem seguem no topo com meta completa (desbloqueios premium de 420/1050 Ouro) — intencional; o freio foi na disparidade sem meta.
+- Curupira (desbloqueio barato de 140 Ouro) ainda cai nos capítulos finais com meta — papel de Guardião inicial, substituído pelos premium.
+- Textos de passiva (`passiveDesc`) e o rótulo *ENFEITIÇADO -35%* na arena foram atualizados junto com os números.

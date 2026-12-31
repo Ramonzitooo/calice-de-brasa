@@ -291,7 +291,7 @@ function getEffectiveHeroAtk(stats: RunHeroStats): number {
     stats.heroId === 'lobisomem'
       ? Math.max(0, Math.min(1, 1 - stats.hp / Math.max(1, stats.maxHp)))
       : 0;
-  const lunarMult = 1 + missingPct * 0.45;
+  const lunarMult = 1 + missingPct * 0.3;
   return Math.round(base * farturaMult * lunarMult);
 }
 
@@ -672,7 +672,7 @@ export function createBattleState(
   if (activeTrail === 'safe_clearing' && preparedStats.hp < preparedStats.maxHp) {
     preparedStats.hp = Math.min(
       preparedStats.maxHp,
-      preparedStats.hp + Math.round(preparedStats.maxHp * 0.15)
+      preparedStats.hp + Math.round(preparedStats.maxHp * 0.22)
     );
   }
   const anomaly = getWaveAnomaly(wave, chapter.id, mode, dailySeed);
@@ -1758,9 +1758,12 @@ function damageEnemy(
   }
 
   const inFury = state.heroStats.hp / state.heroStats.maxHp < 0.6;
+  if (applyEffects && state.heroStats.heroId === 'boto_cor_de_rosa' && enemy.hp > 0) {
+    enemy.charmedTurns = Math.max(enemy.charmedTurns ?? 0, 1);
+  }
   const missingHpRatio = Math.max(0, Math.min(1, 1 - state.heroStats.hp / Math.max(1, state.heroStats.maxHp)));
   const lobisomemDrainRate =
-    state.heroStats.heroId === 'lobisomem' && state.heroStats.corruptedMutationActive ? 0.28 : 0.18;
+    state.heroStats.heroId === 'lobisomem' && state.heroStats.corruptedMutationActive ? 0.14 : 0.08;
   const lobisomemPassiveDrain =
     state.heroStats.heroId === 'lobisomem' ? missingHpRatio * lobisomemDrainRate : 0;
   const effectiveLifesteal =
@@ -2835,7 +2838,7 @@ function releaseHeroAttackVolley(state: BattleState, strikeNumber = 1): void {
   const effectiveInterval =
     state.heroStats.attackInterval *
     (atkSynergy ? 0.9 : 1) *
-    (guaraFury ? 0.65 : 1) *
+    (guaraFury ? 0.8 : 1) *
     tupaTotemHaste;
   const dmgSynergyMult = atkSynergy ? 1.25 : 1.0;
 
@@ -3090,9 +3093,9 @@ function releaseHeroAttackVolley(state: BattleState, strikeNumber = 1): void {
       if (s === strikes - 1) {
         state.mulaChargeBonusReady = 0;
       }
-      const chargeMult = 1 + chargeTiles * 0.18;
+      const chargeMult = 1 + chargeTiles * 0.22;
       if (chargeTiles > 0 && s === 0) {
-        addFloatingText(state, state.heroX, GROUND_Y - 98, `GALOPE +${Math.round(chargeTiles * 18)}%!`, '#fb923c', 1.0);
+        addFloatingText(state, state.heroX, GROUND_Y - 98, `GALOPE +${Math.round(chargeTiles * 22)}%!`, '#fb923c', 1.0);
       }
       const startX = state.heroX + 26 * dirSign;
       const startY = GROUND_Y - 28 + (s - (strikes - 1) / 2) * 8;
@@ -3272,10 +3275,10 @@ function armHeavyAttack(state: BattleState, enemy: Enemy): boolean {
  * múltiplo do ATK e contam como acerto pesado para o Bloqueio Perfeito.
  */
 function resolveEnemyStrike(state: BattleState, enemy: Enemy): { damage: number; isHeavy: boolean } {
-  const charmMult = (enemy.charmedTurns ?? 0) > 0 ? 0.8 : 1;
+  const charmMult = (enemy.charmedTurns ?? 0) > 0 ? 0.65 : 1;
   if ((enemy.charmedTurns ?? 0) > 0) {
     enemy.charmedTurns = Math.max(0, (enemy.charmedTurns ?? 0) - 1);
-    addFloatingText(state, enemy.x, enemy.y - enemy.radius - 26, 'ENFEITIÇADO -20%', '#f472b6', 0.9);
+    addFloatingText(state, enemy.x, enemy.y - enemy.radius - 26, 'ENFEITIÇADO -35%', '#f472b6', 0.9);
   }
   const heavy = getHeavyAttack(enemy);
   if (heavy && enemy.heavyReady) {
