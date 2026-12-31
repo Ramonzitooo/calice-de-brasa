@@ -4,6 +4,7 @@ import {
   FastForward,
   Home,
   RotateCcw,
+  Settings,
   Shield,
   Skull,
   Sparkles,
@@ -15,6 +16,8 @@ import {
 import { areRunHeroStatsEquivalent } from './components/hudSyncUtils';
 import { MainMenu } from './components/MainMenu';
 import { PixelButton, PixelPanel } from './components/PixelUI';
+import { SettingsModal } from './components/SettingsModal';
+import { Onboarding } from './components/Onboarding';
 
 const BattleCanvas = lazy(() =>
   import('./components/BattleCanvas').then((m) => ({ default: m.BattleCanvas }))
@@ -254,6 +257,7 @@ export default function App() {
   const toggleSpeed = useMetaStore((s) => s.toggleSpeed);
   const [selectedRootsByHero, setSelectedRootsByHero] = useState<Partial<Record<HeroId, string>>>({});
   const [confirmExit, setConfirmExit] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [grimoireOpen, setGrimoireOpen] = useState(false);
 
   useEffect(() => {
@@ -1604,6 +1608,8 @@ export default function App() {
       </div>
 
       {/* Diegetic Sanctuary Top Bar */}
+      <Onboarding />
+      <SettingsModal open={showSettings} onClose={() => setShowSettings(false)} />
       <header className="relative z-20 border-b-2 border-[#5c4328]/85 bg-[#0b0e14]/96 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.62)] sticky top-0">
         <div
           className={`mx-auto min-h-[60px] px-3 xl:px-4 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 xl:gap-3 ${
@@ -1756,6 +1762,16 @@ export default function App() {
                 <span className="hidden 2xl:inline">Speed </span>{speedMultiplier}×
               </PixelButton>
             )}
+
+            <PixelButton
+              variant="obsidian"
+              size="sm"
+              onClick={() => setShowSettings(true)}
+              title="Configurações"
+              className="shrink-0 whitespace-nowrap px-2.5 py-1.5"
+            >
+              <Settings className="w-3.5 h-3.5" />
+            </PixelButton>
 
             <PixelButton
               variant="obsidian"
