@@ -213,6 +213,37 @@ const HERO_CUP_SIGNATURE: Record<HeroId, { kind: PegKind; count: number }> = {
   vitoria_regia: { kind: 'ember', count: 2 },
 };
 
+// Arranjo dos 5 baldes por Guardião (soma sempre 9 → economia estável, mas a
+// distribuição de risco/recompensa muda: uns concentram ×3, outros espalham).
+const HERO_BUCKET_LAYOUT: Record<HeroId, number[]> = {
+  mapinguari: [2, 1, 3, 1, 2],
+  curupira: [1, 2, 3, 2, 1],
+  cuca: [3, 1, 2, 1, 3],
+  tupa_guara: [1, 3, 1, 3, 1],
+  iara: [2, 2, 1, 2, 2],
+  saci_perere: [1, 1, 3, 3, 1],
+  lobisomem: [4, 1, 1, 1, 2],
+  mula_sem_cabeca: [2, 3, 1, 1, 2],
+  boto_cor_de_rosa: [3, 2, 1, 2, 1],
+  vitoria_regia: [1, 3, 2, 2, 1],
+};
+
+// Guardiões de águas/veneno preferem o portal do meio como soma (add); os demais
+// alternam multiply/add por onda.
+const HERO_ADD_GATE_BIAS: Partial<Record<HeroId, boolean>> = {
+  iara: true,
+  cuca: true,
+  saci_perere: true,
+  vitoria_regia: true,
+};
+
+function bucketColor(mult: number): string {
+  if (mult >= 4) return '#fbbf24';
+  if (mult === 3) return '#d97706';
+  if (mult === 2) return '#0284c7';
+  return '#475569';
+}
+
 export function createCupBoard(
   initialBalls: number,
   wave: number,
@@ -321,7 +352,7 @@ export function createCupBoard(
     flashTimer: 0,
   });
 
-  const midIsMultiply = wave % 2 === 0;
+  const midIsMultiply = HERO_ADD_GATE_BIAS[heroId] ? false : wave % 2 === 0;
   gates.push({
     id: nextId++,
     x: BOARD_WIDTH * 0.68,
@@ -372,15 +403,14 @@ export function createCupBoard(
   // 5 Collector Buckets: [x2, x1, x3, x1, x2]
   const innerWidth = BOARD_WIDTH - 40;
   const bucketWidth = innerWidth / 5;
-  const bucketMultipliers = [2, 1, 3, 1, 2];
-  const bucketColors = ['#0284c7', '#475569', '#d97706', '#475569', '#0284c7'];
+  const bucketMultipliers = HERO_BUCKET_LAYOUT[heroId] ?? [2, 1, 3, 1, 2];
   const buckets: Bucket[] = bucketMultipliers.map((mult, idx) => ({
     id: nextId++,
     x: 20 + idx * bucketWidth + bucketWidth / 2,
     width: bucketWidth,
     multiplier: mult,
     flashTimer: 0,
-    color: bucketColors[idx],
+    color: bucketColor(mult),
     label: `×${mult}`,
   }));
 

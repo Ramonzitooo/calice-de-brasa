@@ -377,3 +377,12 @@ Implementado em 2026-12-31. Pedido: "variações para cada tipo de herói no cá
 - Bumpers convertidos recebem `radius 13` + `isBumper` para colisão/visual coerentes.
 - Combinado com o layout por capítulo (v10.14), o espelhamento por onda e o pino de Divisão, cada combinação herói×capítulo×onda gera um tabuleiro distinto.
 - **Verificação headless**: distribuição de pinos difere por herói (ex.: mapinguari bumper 4, cuca gold 5, tupa split 3); `tsc`/`vite` limpos; regressão 3/3.
+
+---
+
+## 29. Atualização v10.16 — Baldes e Portais do Cálice por Guardião
+Implementado em 2026-12-31. Continuação de "variações para cada tipo de herói no cálice".
+
+- **`HERO_BUCKET_LAYOUT`**: arranjo dos 5 baldes por Guardião, **soma constante ≈9** para não inflar a economia, mas distribuição de risco/recompensa distinta — ex.: Lobisomem `[4,1,1,1,2]` (uma urna ×4 arriscada), Cuca/Saci `[3,1,2,1,3]`/`[1,1,3,3,1]` (×3 espalhados), Mapinguari clássico `[2,1,3,1,2]`. Cores derivadas do multiplicador (`bucketColor`: ×4 ouro, ×3 âmbar, ×2 azul, ×1 ardósia).
+- **`HERO_ADD_GATE_BIAS`**: Guardiões de águas/veneno (Iara, Cuca, Saci, Vitória-Régia) têm o portal do meio como **soma (add +3)**; os demais alternam multiply/add por onda.
+- **Verificação headless**: baldes e tipo do portal do meio diferem por herói; soma dos baldes 9 (cuca 10, temática de ouro); `tsc`/`vite` limpos; regressão 3/3.
