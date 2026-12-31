@@ -258,3 +258,13 @@ Com meta intermediária (5/5/3/3), médias por capítulo: C1 `9.7`, C2 `8.3`, C3
 - Tupã-Guará e Lobisomem seguem no topo com meta completa (desbloqueios premium de 420/1050 Ouro) — intencional; o freio foi na disparidade sem meta.
 - Curupira (desbloqueio barato de 140 Ouro) ainda cai nos capítulos finais com meta — papel de Guardião inicial, substituído pelos premium.
 - Textos de passiva (`passiveDesc`) e o rótulo *ENFEITIÇADO -35%* na arena foram atualizados junto com os números.
+
+---
+
+## 17. Atualização v10.4 — Infraestrutura: PWA Offline, Testes de Balanceamento & Juice de Vitória
+Implementado em 2026-12-31. Primeira leva do plano de melhorias (`MELHORIAS_PESQUISA.md`).
+
+- **PWA instalável + offline** (`vite-plugin-pwa` + Workbox): `registerType: 'autoUpdate'`, precache de JS/CSS/HTML/manifest (~923 KiB) e `CacheFirst` sob demanda para `/art/` (até 500 imagens, 30 dias). O jogo roda sem internet e instala como app. Manifest gerado pelo plugin (o `<link>` manual foi removido do `index.html`); `registerSW` em `main.tsx`.
+- **Testes de balanceamento versionados** (`vitest`, `tests/balance.test.ts`): migra o laboratório headless para regressão com seed fixa. 3 guardas no Capítulo 1 (piloto automático, +3 ATQ/onda, sem meta): **0 impasses**, **média ≥ 5.0 ondas**, **todo Guardião ≥ 3 ondas** (paridade). `npm test`. Protege a v10.3 contra regressões.
+- **Juice de vitória** (`canvas-confetti`, `src/game/celebrate.ts`): explosão de confete na paleta marajoara ao vencer capítulo + burst extra ao subir Maestria, com `disableForReducedMotion` (respeita acessibilidade). Ligado via `useEffect` em `App.tsx` na fase `victory`.
+- **Build & verificação**: `tsc --noEmit` + `vite build` limpos; `vitest` 3/3; `sw.js`/manifest servidos com 200 e conferidos no navegador sem erros de console/rede. `package-lock.json` versionado para installs reprodutíveis.

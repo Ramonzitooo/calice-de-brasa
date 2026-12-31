@@ -111,6 +111,7 @@ import {
 } from './game/director';
 import { sound } from './game/sound';
 import { getHeroResultArtUrl } from './game/sprites';
+import { celebrateVictory, celebrateLevelUp } from './game/celebrate';
 import {
   clearActiveRun,
   loadActiveRun,
@@ -208,6 +209,14 @@ export default function App() {
     gold: number;
   }>({ completed: [], gold: 0 });
   const dailyChallenge = useMemo(() => getDailyChallenge(), []);
+  useEffect(() => {
+    if (phase !== 'victory') return;
+    celebrateVictory();
+    if (lastRunSummary && lastRunSummary.masteryLevelAfter > lastRunSummary.masteryLevelBefore) {
+      const t = window.setTimeout(celebrateLevelUp, 550);
+      return () => window.clearTimeout(t);
+    }
+  }, [phase, lastRunSummary]);
   const [heroStats, setHeroStats] = useState<RunHeroStats>(() =>
     createInitialRunStats(
       save.selectedHero,
