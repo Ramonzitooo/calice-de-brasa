@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
+import { useState } from 'react';
 import { X } from 'lucide-react';
 import { useMetaStore } from '../game/metaStore';
-import type { GameSettings } from '../game/storage';
+import { exportSaveJson, importSaveJson, type GameSettings } from '../game/storage';
 import { PixelButton, PixelPanel } from './PixelUI';
 
 interface Props {
@@ -37,8 +38,41 @@ function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
 export function SettingsModal({ open, onClose }: Props) {
   const settings = useMetaStore((s) => s.settings);
   const updateSettings = useMetaStore((s) => s.updateSettings);
+  const save = useMetaStore((s) => s.save);
+  const replaceSave = useMetaStore((s) => s.replaceSave);
+  const [importText, setImportText] = useState('');
+  const [saveMsg, setSaveMsg] = useState('');
   if (!open) return null;
   const set = (patch: Partial<GameSettings>) => updateSettings({ ...settings, ...patch });
+
+  const copySave = async () => {
+    try {
+      await navigator.clipboard.writeText(exportSaveJson(save));
+      setSaveMsg('Save copiado!');
+    } catch {
+      setSaveMsg('Falha ao copiar.');
+    }
+  };
+  const downloadSave = () => {
+    const blob = new Blob([exportSaveJson(save)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'calice-de-brasa-save.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    setSaveMsg('Save baixado.');
+  };
+  const doImport = () => {
+    const parsed = importSaveJson(importText);
+    if (!parsed) {
+      setSaveMsg('JSON inválido.');
+      return;
+    }
+    replaceSave(parsed);
+    setImportText('');
+    setSaveMsg('Save importado!');
+  };
 
   return (
     <div
@@ -146,6 +180,38 @@ export function SettingsModal({ open, onClose }: Props) {
               onClick={() => set({ autoPauseOnBlur: !settings.autoPauseOnBlur })}
             />
           </Row>
+          <Row label="Modo performance">
+            <Toggle
+              on={settings.performanceMode}
+              onClick={() => set({ performanceMode: !settings.performanceMode })}
+            />
+          </Row>
+
+          <div className="pt-3 space-y-2">
+            <div className="font-pixel text-[10px] uppercase tracking-wider text-amber-400">
+              Save (backup / transferência)
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <PixelButton variant="obsidian" size="sm" onClick={copySave}>
+                Copiar save
+              </PixelButton>
+              <PixelButton variant="obsidian" size="sm" onClick={downloadSave}>
+                Baixar save
+              </PixelButton>
+            </div>
+            <textarea
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+              placeholder="Cole aqui um save exportado para importar…"
+              className="w-full h-16 border border-[#5c4328] bg-[#0b0e14] p-2 text-[10px] font-mono-num text-[#e8dcc8] outline-none focus:border-amber-400"
+            />
+            <div className="flex items-center gap-2">
+              <PixelButton variant="gold" size="sm" onClick={doImport} disabled={!importText.trim()}>
+                Importar save
+              </PixelButton>
+              {saveMsg && <span className="text-[10px] text-emerald-300">{saveMsg}</span>}
+            </div>
+          </div>
         </PixelPanel>
       </div>
     </div>

@@ -462,7 +462,7 @@ export default function App() {
       updateSave((prev) => {
         const claimed = prev.claimedAchievements ?? [];
         if (claimed.includes(id) || !def.isUnlocked(prev)) return prev;
-        sound.playBuyCard();
+        sound.playAchievement();
         return {
           ...prev,
           gold: prev.gold + def.rewardGold,

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useMetaStore } from '../game/metaStore';
 import { Coins, FastForward, Pause, Play, Sparkles, Waves } from 'lucide-react';
 import {
   BOARD_HEIGHT,
@@ -895,7 +896,9 @@ export function CupDropCanvas({
         }
       }
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = useMetaStore.getState().settings.performanceMode
+        ? 1
+        : Math.min(2, window.devicePixelRatio || 1);
       const { w: cssW, h: cssH } = boardSizeRef.current;
       const targetW = Math.max(260, Math.round(cssW * dpr));
       const targetH = Math.max(308, Math.round(cssH * dpr));

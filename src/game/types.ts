@@ -462,7 +462,9 @@ export type AchievementId =
   | 'synergy_weaver'
   | 'boss_rush_victor'
   | 'daily_ritualist'
-  | 'abyss_walker';
+  | 'abyss_walker'
+  | 'ouro_hoarder'
+  | 'veteran';
 
 export interface AchievementDef {
   id: AchievementId;

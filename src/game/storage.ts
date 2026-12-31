@@ -478,6 +478,7 @@ export interface GameSettings {
   colorblindMode: boolean;
   reduceFlashes: boolean;
   autoPauseOnBlur: boolean;
+  performanceMode: boolean;
 }
 
 const SETTINGS_KEY = 'goblet_vanguard_settings_v1';
@@ -496,6 +497,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   colorblindMode: false,
   reduceFlashes: false,
   autoPauseOnBlur: true,
+  performanceMode: false,
 };
 
 export function formatKeyCode(code: string): string {
@@ -561,6 +563,7 @@ export function loadSettings(): GameSettings {
       colorblindMode: Boolean(parsedRaw.colorblindMode),
       reduceFlashes: Boolean(parsedRaw.reduceFlashes),
       autoPauseOnBlur: parsedRaw.autoPauseOnBlur === undefined ? true : Boolean(parsedRaw.autoPauseOnBlur),
+      performanceMode: Boolean(parsedRaw.performanceMode),
     };
   } catch {
     return { ...DEFAULT_SETTINGS, keybinds: { ...DEFAULT_KEYBINDS } };

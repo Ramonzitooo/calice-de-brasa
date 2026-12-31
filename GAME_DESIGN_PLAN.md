@@ -400,3 +400,13 @@ Implementado em 2026-12-31. Início da Fase 2 do `PLANO_IMPLEMENTACAO.md` (conte
 - Entram automaticamente nos pools do Altar e do Baú; sem switch central (apply por carta / relíquia imediata).
 - **Verificação**: 3 testes novos (HP/crit/carga) → suíte 17/17; `tsc`/`vite` limpos; regressão de balanceamento intacta.
 - Nota: novo Guardião/capítulo+chefe exige arte nova (spritesheet) → fica para a Fase 4 (arte AI validada); esta leva entrega profundidade sem risco de arte.
+
+---
+
+## 31. Atualização v10.19 — Fases 3/4/5: performance, áudio e meta
+Implementado em 2026-12-31. Incrementos verificados das fases restantes do plano.
+
+- **Fase 3 (performance)**: `performanceMode` em `GameSettings` (persistido). Quando ligado, os dois canvas (batalha + Cálice) renderizam com **DPR 1** em vez de até 2 — menos pixels/frame em máquinas fracas. Toggle no painel de Configurações. (Migração completa p/ PixiJS/WebGL segue como follow-up maior; o atlas já está pronto.)
+- **Fase 4 (áudio)**: novos SFX procedurais `playSplitPeg` (pino de Divisão) e `playAchievement` (acorde ao resgatar conquista); o pino de Divisão e o claim de conquista passaram a usá-los.
+- **Fase 5 (meta)**: +2 conquistas (**Cofre Marajoara** 1000 Ouro, **Veterano do Terreiro** 10 expedições); **backup/transferência de save** no painel de Configurações (copiar JSON, baixar .json, importar via textarea com `importSaveJson` + `replaceSave`).
+- **Verificação**: `tsc`/`vite` limpos; suíte 17/17; painel conferido no navegador (Modo Performance + seção Save renderizam e funcionam).

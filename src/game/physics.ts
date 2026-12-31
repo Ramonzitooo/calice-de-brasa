@@ -1213,7 +1213,7 @@ export function stepCupBoard(state: CupBoardState, dt: number): void {
               addFloatingText(state, peg.x, peg.y - 16, 'DIVISÃO +1!', '#22d3ee', 1.05);
               addFeverCharge(state, 10, peg.x, peg.y);
               advanceCupBounty(state, 'hit_special_pegs', peg.x, peg.y);
-              sound.playGateMultiply();
+              sound.playSplitPeg();
             } else {
               sound.playPegHit(0.85 + (peg.y / BOARD_HEIGHT) * 0.65);
             }

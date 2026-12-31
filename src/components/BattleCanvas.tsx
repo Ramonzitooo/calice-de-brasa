@@ -9,6 +9,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import { useMetaStore } from '../game/metaStore';
 import {
   BookOpen,
   Flame,
@@ -1223,7 +1224,9 @@ export function BattleCanvas({
         }
       }
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = useMetaStore.getState().settings.performanceMode
+        ? 1
+        : Math.min(2, window.devicePixelRatio || 1);
       const viewW = viewSizeRef.current.w;
       const viewH = viewSizeRef.current.h;
       const targetW = Math.round(viewW * dpr);

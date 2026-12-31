@@ -804,6 +804,23 @@ class SoundEngine {
   }
 
   // Timbre cristalino ao ativar o poder físico da Esfera do Guardião
+  public playSplitPeg(): void {
+    this.playTone(660, 1320, 0.09, 'triangle', 0.07);
+    this.scheduleSfx(() => this.playTone(990, 1980, 0.12, 'sine', 0.055), 50);
+    this.playFilteredNoise(5200, 3.6, 0.05, 0.026);
+  }
+
+  public playAchievement(): void {
+    const chord = [523.25, 659.25, 783.99, 1046.5];
+    chord.forEach((f, i) => {
+      this.scheduleSfx(
+        () => this.playTone(f, f, i === chord.length - 1 ? 0.3 : 0.14, 'triangle', 0.08),
+        i * 70
+      );
+    });
+    this.playFilteredNoise(5600, 3.4, 0.1, 0.028);
+  }
+
   public playGuardianOrb(): void {
     const now = getNowMs();
     if (now - this.lastGuardianOrbAt < 60) return;

@@ -398,6 +398,22 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     iconUrl: './art/items/item-flame.png',
     isUnlocked: (s) => (s.bestAbyssWave ?? 0) >= 12,
   },
+  {
+    id: 'ouro_hoarder',
+    name: 'Cofre Marajoara',
+    description: 'Acumule 1000 de Ouro no santuário.',
+    rewardGold: 100,
+    iconUrl: './art/items/power-gold.png',
+    isUnlocked: (s) => (s.gold ?? 0) >= 1000,
+  },
+  {
+    id: 'veteran',
+    name: 'Veterano do Terreiro',
+    description: 'Complete 10 expedições.',
+    rewardGold: 120,
+    iconUrl: './art/items/relic-couro-tapir.png',
+    isUnlocked: (s) => (s.runsCompleted ?? 0) >= 10,
+  },
 ];
 
 export const CONTRACTS: ContractDef[] = [
