@@ -7,12 +7,13 @@ sprites (v10.12), animação fluida (v10.13), Cálice variado por onda/herói (v
 
 Legenda: esforço em sessões; risco baixo/médio/alto; validação obrigatória antes de commitar.
 
-## Fase 1 — Fundação & entrega rápida (baixo risco)
+## Fase 1 — Fundação & entrega rápida (baixo risco) — ✅ CONCLUÍDA (v10.17)
 - Testes além do balanceamento: física do Cálice (board por herói/onda, pino split, soma
-  dos baldes), cartas e relíquias (efeitos aplicados), store zustand (persistência).
-- Deploy web público (GitHub Pages via workflow de CI) para o jogo ser compartilhável.
-- UX de entrada: onboarding curto na primeira batalha + painel de Configurações centralizado.
-- Validação: vitest verde + link público abre + onboarding aparece 1×.
+  dos baldes), cartas e relíquias (efeitos aplicados), store zustand (persistência). ✔ 14/14
+- Deploy web público: repo tornado público + GitHub Pages via CI (`.github/workflows/deploy.yml`:
+  testes+build+deploy a cada push na main). ✔ https://ramonzitooo.github.io/calice-de-brasa/
+- UX de entrada: onboarding curto (1×) + painel de Configurações centralizado (engrenagem). ✔
+- Validação: vitest verde + link público abre + onboarding aparece 1×. ✔
 
 ## Fase 2 — Profundidade de conteúdo (médio risco)
 - Novo Guardião (11º) ou novo capítulo + chefe (dados + spritesheet + balanceamento).
